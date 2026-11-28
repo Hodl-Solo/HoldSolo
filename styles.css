@@ -310,6 +310,7 @@ img { max-width: 100%; }
   .grid-3 { grid-template-columns: 1fr 1fr; }
   .exit-feature { grid-template-columns: 1fr; }
   .exit-feature .aside { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .feature-card:has(a[href="/hashrate-hero/"]) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {

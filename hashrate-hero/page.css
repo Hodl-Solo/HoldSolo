@@ -1,0 +1,221 @@
+/* Hashrate Hero landing page — additions to the HodlSolo site stylesheet */
+
+.hh-page .hero {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hh-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hh-hero-copy {
+  max-width: 720px;
+}
+
+.hh-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.hh-poster {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #0a1118;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.hh-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hh-chart {
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(247,147,26,.06), transparent 42%),
+    rgba(16,19,21,.85);
+  padding: 16px 16px 12px;
+}
+
+.hh-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hh-art-caption {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hh-facts {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.hh-facts .metric {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  padding: 22px 20px 26px 0;
+}
+
+.hh-facts .metric:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.hh-facts .metric:not(:first-child) {
+  padding-left: 20px;
+}
+
+.hh-shots-featured { margin-bottom: 18px; }
+
+.hh-shots-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.hh-shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 rgba(255,255,255,.025);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.hh-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0c1117;
+}
+
+.hh-shot figcaption {
+  padding: 14px 16px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.hh-shot figcaption strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+
+.hh-era-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: rgba(16,19,21,.76);
+}
+
+.hh-era {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.hh-era:last-child { border-bottom: 0; }
+
+.hh-era time {
+  color: var(--orange);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.hh-era .hh-era-name {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.hh-era p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  grid-column: 2;
+}
+
+.hh-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hh-rules .card h3 {
+  font-size: 18px;
+}
+
+.hh-note {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 20px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hh-note a { color: var(--orange-soft); text-underline-offset: 4px; }
+
+.hh-cta .contact-box {
+  background:
+    linear-gradient(135deg, rgba(247,147,26,.1), transparent 46%),
+    var(--panel);
+}
+
+.hh-cta .contact-box p { max-width: 640px; }
+
+.hh-cta .button.primary {
+  min-height: 52px;
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .hh-hero-grid,
+  .hh-shots-pair,
+  .hh-rules { grid-template-columns: 1fr; }
+  .hh-facts { grid-template-columns: 1fr 1fr; }
+  .hh-facts .metric {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .hh-facts .metric:nth-child(odd) { padding-right: 16px; }
+  .hh-facts .metric:nth-child(even) { padding-left: 16px; }
+  .hh-facts .metric:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
+@media (max-width: 720px) {
+  .hh-facts { grid-template-columns: 1fr; }
+  .hh-facts .metric,
+  .hh-facts .metric:nth-child(odd),
+  .hh-facts .metric:nth-child(even) {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hh-facts .metric:last-child { border-bottom: 0; }
+}

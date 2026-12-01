@@ -219,3 +219,13 @@
   }
   .hh-facts .metric:last-child { border-bottom: 0; }
 }
+
+.hh-page kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .85em;
+  line-height: 1.4;
+}

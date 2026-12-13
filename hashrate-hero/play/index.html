@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- Hashrate Hero v1.2 -->
+<!-- Hashrate Hero v1.3 -->
 <html lang="en">
 <head>
-<meta name="game-version" content="1.2">
+<meta name="game-version" content="1.3">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f14">
 <meta name="description" content="Build a Bitcoin mining operation from a 2009 laptop to an exahash campus through real Bitcoin price and halving history.">
@@ -862,6 +862,79 @@ dialog::backdrop{background:rgba(4,8,14,.78);backdrop-filter:blur(6px)}
  .hud-cell>strong{font-size:12px}
  .seg-control button{padding:6px 9px;font-size:12px}
 }
+
+/* Decisions share the sticky wallet bar so offers stay reachable in the shop. */
+.decision-desk{
+ grid-column:1/-1;display:flex;align-items:stretch;position:relative;
+ border-top:1px solid var(--line);color:#a9b9cb;overflow:hidden;
+ border-radius:0 0 11px 11px;font:500 12px/1.35 var(--mono);
+}
+.decision-desk.waiting{background:linear-gradient(90deg,var(--amber-soft),transparent);color:var(--amber)}
+.decision-desk.in-progress{color:var(--eco);background:linear-gradient(90deg,var(--eco-soft),transparent)}
+.decision-desk button{min-height:37px;padding:0 16px;display:flex;align-items:center}
+.decision-desk button:hover{background:rgba(255,255,255,.05)}
+.decision-desk button:focus-visible{outline-offset:-3px}
+#decision-now{flex:1;min-width:0;text-align:left}
+#decision-now svg{margin-right:10px}
+#decision-label{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.waiting #decision-label{font:600 14px/1.25 var(--sans);color:var(--text)}
+#decision-clock{margin-left:auto;padding-left:8px;white-space:nowrap}
+#decision-journal{border-left:1px solid var(--line);color:#ccd8e4}
+#decision-count{color:var(--muted);margin-left:7px}
+#decision-meter{background:currentColor;position:absolute;bottom:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;pointer-events:none}
+dialog{max-height:86vh;max-height:86dvh}
+.decision-dialog{max-width:min(530px,calc(100% - 28px));border-color:#374450}
+.decision-dialog .modal-top{margin-bottom:10px}
+.decision-tape,.decision-funds,.decision-entry>div{display:flex;align-items:center;flex-wrap:wrap;font:500 12px/1.5 var(--mono)}
+.decision-tape{color:var(--amber);text-transform:uppercase;font-size:11px;letter-spacing:.07em}
+.decision-tape b{margin-left:7px}
+.decision-tape span{margin-left:auto;color:#b8c6d6}
+.modal-copy .decision-history{padding:8px 12px;background:#0c1118;border-left:2px solid var(--amber);font-size:13px;color:#bdcad7;line-height:1.5}
+.modal-copy .decision-brief{font-size:15px;color:var(--text);line-height:1.5}
+.decision-funds{justify-content:space-between;color:var(--muted);margin:16px 0 8px;font-size:11px}
+.decision-funds span{display:flex;align-items:center;margin-right:5px}
+.decision-funds b{margin-left:5px;color:var(--text)}
+.decision-funds svg{width:14px;height:14px;margin-right:4px}
+.decision-options{display:grid;gap:8px}
+.decision-choice{display:block;width:100%;text-align:left;border:1px solid var(--line-hi);border-radius:10px;padding:12px 14px;background:var(--raised)}
+.decision-choice span{display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:1.35}
+.decision-choice b{font:600 12px/1.3 var(--mono);color:var(--amber);white-space:nowrap;margin-left:8px}
+.decision-choice small,.decision-entry small{display:block;color:#b7c6d6;font-size:12px;line-height:1.45;margin-top:5px}
+.decision-choice:not(:disabled):hover,.decision-choice:focus-visible{border-color:var(--amber);background:var(--amber-soft)}
+.decision-choice .pace-warning{color:var(--amber)}
+.decision-choice:disabled{background:#10161e}
+.decision-choice:disabled strong,.decision-choice:disabled b{color:var(--muted)}
+.pass-choice{background:transparent}
+.pass-choice span{justify-content:center}
+.pass-choice strong{color:#b5c4d5}
+.modal-copy .decision-hint{font-size:12px;line-height:1.5;margin:12px 0 0}
+.journal-head{color:var(--green);font:600 13px/1.4 var(--mono);margin-bottom:12px}
+.decision-entry{padding:14px 0;border-top:1px solid var(--line)}
+.decision-entry>div{color:var(--muted);justify-content:space-between;margin-bottom:6px}
+.decision-entry b{color:var(--eco)}
+.modal-copy .decision-entry p{line-height:1.4;margin:4px 0 0}
+#prompt-mode{background:var(--raised);color:var(--text);border:1px solid var(--line-hi);border-radius:8px;padding:9px 6px;margin-left:10px;font-size:13px}
+@media(max-width:860px){
+ .decision-desk button{padding:0 10px;min-height:40px}
+ .decision-desk{font-size:11px}
+ .waiting #decision-label{font-size:13px}
+ #decision-now svg{margin-right:6px;width:15px}
+ .decision-dialog{padding:17px}
+ .decision-dialog .modal-top h2{font-size:19px}
+ .decision-funds{font-size:10.5px;margin-top:10px}
+ .modal-copy .decision-brief{font-size:14px}
+ .decision-choice{padding:11px}
+ .decision-choice span{font-size:13px}
+ #decision-clock:empty{display:none}
+}
+@media(max-width:460px){
+ .decision-desk button{padding:0 8px}
+ .decision-desk.in-progress #decision-clock,.decision-desk.waiting #decision-now svg{display:none}
+ .decision-desk.in-progress #decision-now svg{display:none}
+ #decision-count{margin-left:4px}
+ .decision-dialog .modal-top .icon-button{flex-shrink:0}
+ .decision-funds span:last-child{margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -883,7 +956,7 @@ dialog::backdrop{background:rgba(4,8,14,.78);backdrop-filter:blur(6px)}
  <nav class="toolbar" aria-label="Game controls">
   <button type="button" class="icon-button" id="pause" aria-label="Pause game" title="Pause (P)"></button>
   <button type="button" class="icon-button" id="sound" aria-label="Turn sound on" title="Sound off"></button>
-  <button type="button" class="icon-button pill-button" id="records-btn" aria-label="Achievements, statistics and activity log" title="Records"><span data-icon="award"></span><span id="achievement-count">0/14</span></button>
+  <button type="button" class="icon-button pill-button" id="records-btn" aria-label="Achievements, decisions, statistics and activity log" title="Records"><span data-icon="award"></span><span id="achievement-count">0/14</span></button>
   <button type="button" class="icon-button" id="field-notes" aria-label="How the simulation works" title="Field notes"></button>
   <button type="button" class="icon-button" id="settings" aria-label="Settings and saves" title="Settings"></button>
  </nav>
@@ -922,6 +995,14 @@ dialog::backdrop{background:rgba(4,8,14,.78);backdrop-filter:blur(6px)}
   <strong id="goal-countdown">32:24</strong>
   <small id="save-status">Saved</small>
  </button>
+ <div class="decision-desk" id="decision-desk">
+  <button id="decision-now" type="button">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h16v14zM4 6l8 7 8-7"/></svg>
+   <span id="decision-label">Decisions</span><b id="decision-clock"></b>
+  </button>
+  <button id="decision-journal" type="button">Journal <span id="decision-count">0</span></button>
+  <i id="decision-meter"></i>
+ </div>
 </section>
 
 <main class="arena">
@@ -1016,7 +1097,7 @@ const D=(()=>{// The catalogue is data, not UI code. Hashrates and watts are rep
 // price, so its BTC cost floats with the daily BTC/USD price (see engine.js).
 // Event offers (DILEMMAS) are fixed BTC quotes and do not float.
 // Bump this one value for a new release; the header and standalone export read it.
-const GAME_VERSION = '1.2';
+const GAME_VERSION = '1.3';
 // How strongly shop prices follow the BTC/USD price after an item unlocks.
 // 1 = fixed USD price (BTC cost moves 1:1 against BTC), 0 = fixed BTC price.
 const PRICE_FLOAT = 1;
@@ -1116,9 +1197,9 @@ const DILEMMAS = [
   year:2013.25,
   kicker:'2013 · HARDWARE GAMBLE',
   title:'The ASIC pre-order offer.',
-  text:'A flashy new manufacturer is taking pre-orders for cheap SHA-256 silicon. Pay less than half retail to leapfrog the network—or face a ~4-month fab delay while difficulty climbs.',
-  acceptLabel:'Risk 45 BTC for 2× Avalon Gen 1',
-  declineLabel:'Pass — buy in-stock only',
+  text:'A new manufacturer is taking advance orders for two Avalon Gen 1 miners. A factory delay could leave your machines on the loading dock while difficulty climbs.',
+  acceptLabel:'Pre-order two Avalon Gen 1 miners',
+  declineLabel:'Stick with in-stock hardware',
   cost:4.5e9,
   rewardHardware:'avalon',
   rewardCount:2,
@@ -1127,11 +1208,11 @@ const DILEMMAS = [
  },
  {
   id:'china_migration_2021',
-  year:2021.48,
+  year:2009+(Date.UTC(2021,5,21)-START)/YEAR_MS,
   kicker:'2021 · GREAT HASHRATE MIGRATION',
   title:'Distressed ASICs on the tarmac.',
-  text:'China has banned Bitcoin mining. Network difficulty is plunging ~44%, and fleeing farms are liquidating a Shipping container mine (20 PH/s) at a steep discount.',
-  acceptLabel:'Buy 1× Shipping container mine for 300 BTC',
+  text:'A relocating operator needs a buyer for a 20 PH/s container mine. The lorry is already loaded. Can your site handle the extra draw?',
+  acceptLabel:'Buy the container mine',
   declineLabel:'Keep BTC in the wallet',
   cost:30e9,
   rewardHardware:'container',
@@ -1140,6 +1221,9 @@ const DILEMMAS = [
 ];
 const STAGE_NAMES = ['Laptop on a desk','Desktop workstation','GPU workstation','Multi-GPU rig','Early ASIC','ASIC rack','Mining room','Container mine','Hydro facility','Mining campus'];
 const ACHIEVEMENTS = [
+ {id:'pizza_crew',name:'Save me a slice',desc:'Host the 2010 pizza night and plug in the crew’s loan machines in 2025.',icon:'coin',check:s=>s.decisions?.pizza?.choice==='table'&&s.decisions?.reunion?.choice==='friends'},
+ {id:'contracts',name:'As promised',desc:'Meet five mining contract targets in one run.',icon:'award',check:s=>Object.values(s.decisions||{}).filter(r=>r.status==='paid').length>=5},
+ {id:'mentor',name:'From apprentice to engineer',desc:'Train Mina, test her prototype and commission her campus cooling system.',icon:'cpu',check:s=>s.decisions?.apprentice?.choice==='mentor'&&s.decisions?.cooling_lab?.choice==='prototype'&&s.decisions?.design?.choice==='lab'},
  {id:'first_hash',name:'First hash',desc:'Your mining software checks its first hash.',icon:'hash',check:s=>s.hashes>=1},
  {id:'first_block',name:'Proof of work',desc:'Discover your first block.',icon:'box',check:s=>s.blocks>=1},
  {id:'thousand',name:'Getting warmer',desc:'Perform 1,000 hash attempts.',icon:'activity',check:s=>s.hashes>=1000},
@@ -1167,29 +1251,238 @@ const HISTORY_MOMENTS = [
  {year:2012.91, date:'28 NOV 2012', text:'First halving cuts the block subsidy from 50 to 25 BTC.'},
  {year:2013.08, date:'31 JAN 2013', text:'First commercial SHA-256 ASICs ship; purpose-built silicon takes over.'},
  {year:2013.91, date:'29 NOV 2013', text:'Bitcoin crosses $1,000 for the first time as ASIC hashrate explodes.'},
- {year:2014.15, date:'24 FEB 2014', text:'Mt. Gox halts withdrawals — a long bear market squeezes inefficient rigs.'},
+ {year:2014.096, date:'07 FEB 2014', text:'Mt. Gox suspends bitcoin withdrawals. Exchange customers face an uncertain wait.'},
  {year:2016.52, date:'09 JUL 2016', text:'Second halving drops block subsidy to 12.5 BTC; Antminer S9 leads the fleet.'},
  {year:2017.64, date:'24 AUG 2017', text:'SegWit activates on mainnet, expanding effective block capacity.'},
  {year:2017.95, date:'17 DEC 2017', text:'2017 bull run peaks near $20k — mempool congestion fuels +30% fee windfalls.'},
  {year:2018.95, date:'15 DEC 2018', text:'Crypto winter hits ~$3,200; undervolting and retiring old rigs protect the stack.'},
  {year:2020.36, date:'11 MAY 2020', text:'Third halving cuts subsidy to 6.25 BTC as industrial container mines scale.'},
  {year:2021.30, date:'14 APR 2021', text:'Bitcoin tops $63,000 — wide margins reward overclocking and expansion.'},
- {year:2021.48, date:'21 JUN 2021', text:'China bans Bitcoin mining — difficulty drops ~44% in the Great Migration.'},
+ {year:2009+(Date.UTC(2021,5,21)-START)/YEAR_MS, date:'21 JUN 2021', text:'China bans Bitcoin mining — difficulty drops ~44% in the Great Migration.'},
  {year:2022.86, date:'11 NOV 2022', text:'Crypto winter squeezes grid tariffs; hydro and stranded gas take the lead.'},
  {year:2023.35, date:'08 MAY 2023', text:'Ordinals inscription wave clogs the mempool, boosting block revenue +25%.'},
  {year:2024.30, date:'20 APR 2024', text:'Fourth halving cuts subsidy to 3.125 BTC amid a record +45% Runes fee spike.'},
  {year:2025.05, date:'20 JAN 2025', text:'Exahash campuses and grid-responsive power define the final stretch to 2026.'},
 ];
 
-return {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS};})();
-const G=(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;const {PRICE_HISTORY}=P;
+// The dates anchor the story. The people, deals and amounts are game fiction.
+// Author prices in whole BTC, then convert once at the boundary with the engine.
+
+const campaignTime=ms=>(ms-START)/YEAR_MS*YEAR_SECONDS;
+const finish=campaignTime(CAMPAIGN_END);
+const offer=(id,label,btc,note='')=>({id,label,cost:btc*1e8,note});
+const run=(id,label,btc,seconds,hash,power,note='')=>({...offer(id,label,btc,note),seconds,hash,power});
+const job=(id,label,btc,seconds,target,payment,note='')=>({...offer(id,label,btc,note),seconds,target:target*1e8,payment:payment*1e8});
+const redeem=(id,label,btc,note)=>({...offer(id,label,0,note),payment:btc*1e8});
+const chose=(s,id,key)=>s.decisions[id]?.choice===key;
+const met=(s,id)=>s.decisions[id]?.status==='paid';
+const story=(id,day,category,title,history,brief,options,major=false)=>({
+ id,day,at:campaignTime(Date.parse(day+'T00:00:00Z')),category,title,history,brief,options,major
+});
+const deposited=s=>chose(s,'exchange','deposit');
+const exposed=s=>deposited(s)&&!chose(s,'withdraw','exit');
+const pizzaCrew=s=>chose(s,'pizza','table');
+const regular=s=>pizzaCrew(s)||chose(s,'winter','club');
+const stories=[
+ story('backup','2009-04-05','Workshop','The clicking hard drive','The first Bitcoin wallets live on personal computers.',
+  'Every few minutes the laptop makes a little tick. Jo next door has a spare drive. Kit from the forum reckons the fan just needs a clean.',
+  [offer('copy','Make a second copy',10,'Keep a spare for the next breakdown.'),
+   run('fan','Let Kit clean the fan',0,28,14,5,'Kit will remember the introduction.')],true),
+ story('benchmark','2009-10-05','Workshop','The kitchen table test','An early exchange rate values bitcoins using the cost of electricity.',
+  'A hobbyist wants a printout of your mining results. His prize fund is small. His list of conditions fills two pages.',
+  [job('long','Go for the front page',35,32,450,100),job('short','Enter the short test',5,24,100,28)]),
+ story('pizza','2010-05-22','Community','Two pizzas, one very long receipt','On Bitcoin Pizza Day, 10,000 BTC buys two delivered pizzas.',
+  'You missed the original order. Jo suggests a local version. Kit will bring a box of spare parts if you put a table together.',
+  [offer('table','Host the first pizza night',45,'Meet the GPU crew. They can help in 2011 and beyond.'),
+   run('bench','Stay in and test the parts',12,32,17,8)],true),
+ story('pool_trial','2010-11-30','Pool','An invitation to split the work','Early mining pools offer a steadier share of the rewards.',
+  'Kit is testing a pool dashboard. It needs a real earnings trace. You can switch between pool and solo during the test.',
+  [job('steady','Send a short sample',12,26,150,50),job('full','Promise a full data set',35,35,350,115)]),
+ story('gpu_club','2011-02-10','Workshop','A queue round the block','Bitcoin has reached dollar parity. Graphics cards are in demand.',
+  s=>pizzaCrew(s)?'The pizza crew saved you a place on the test bench. Jo even labelled your chair.':'A room full of gamers is testing GPU settings. A few spare slots are going for a price.',
+  s=>[...(pizzaCrew(s)?[run('crew','Use the crew’s settings',0,36,16,-9)]:[]),
+   run('rent','Hire the test bench',65,34,15,6),run('eco','Try a lower voltage',0,34,-4,-29)]),
+ story('drive','2011-06-09','Workshop','That noise again','The first big rally has put a price on every hour of downtime.',
+  s=>chose(s,'backup','copy')?'The old disk finally packed in. Jo still has your spare in a biscuit tin.':chose(s,'backup','fan')?'Kit recognises the whine and offers a mate’s rate on a replacement.':'The old disk has started clicking. A repair shop can lend you a machine while it works.',
+  s=>[run('swap',chose(s,'backup','copy')?'Boot from your spare':'Swap the drive',chose(s,'backup','copy')?0:chose(s,'backup','fan')?20:65,34,19,-6),
+   run('quiet','Run a quieter shift',0,32,-8,-32)]),
+ story('winter_tariff','2011-10-24','Power','An ugly envelope','The price has fallen hard since June. Electricity bills are still in dollars.',
+  'The supplier will discount nights if you avoid the evening peak. A neighbour offers you space in a cold garage instead.',
+  [run('nights','Move to night shifts',0,38,-11,-42),run('garage','Rent the garage',38,34,6,-18)],true),
+ story('heat','2012-04-08','Power','Tomatoes in April','GPU miners are getting bigger, hotter and louder.',
+  'Jo’s greenhouse needs heat. The ducting is expensive, but she offers a place in the local energy co-op if the tomatoes survive.',
+  [run('pipe','Heat the greenhouse',65,38,-2,-25,'Join the co-op for a later power deal.'),
+   run('open','Open the windows',0,25,7,12)]),
+ story('halving_bet','2012-10-03','Contract','One last big batch','The first halving is due in November. Each block will soon pay 25 BTC.',
+  'A pool wants an earnings sample that straddles the cut. The entry fee is due before the test starts.',
+  [job('bold','Guarantee the big batch',215,36,1600,495),job('safe','Take the small order',30,34,550,90)]),
+ story('fork','2013-06-12','Network','Two tips of the chain','A software incompatibility temporarily splits the blockchain in March 2013.',
+  'Three months later, Kit needs a machine to reproduce the fault. A spare node would make his relay useful to your mine later.',
+  [run('node','Lend Kit a test machine',0,25,-9,-8,'Get access to Kit’s relay in 2015.'),
+   run('patch','Hire a technician',22,24,11,0)]),
+ story('exchange','2013-09-04','Treasury','Leave a float on Mt. Gox?','Mt. Gox is a major trading venue for bitcoin.',
+  'Your parts broker offers a priority repair service if you leave a 300 BTC deposit on the exchange. You get one chance to withdraw in December. The coins are at risk until then.',
+  [run('deposit','Put 300 BTC on the exchange',300,44,27,-4,'The deposit leaves your wallet now.'),
+   run('direct','Pay for repairs directly',55,32,14,0)],true),
+ story('withdraw','2013-12-05','Treasury','Last call from the broker','Trading venues are holding large balances on behalf of customers.',
+  s=>deposited(s)?'Withdraw now to get your whole deposit back. Renew for faster repairs. If you pass or let this offer expire, the deposit stays on the exchange.':'The broker offers a rush repair service. You have no coins on the exchange.',
+  s=>deposited(s)?[redeem('exit','Withdraw the entire deposit',300,'End your exposure to the exchange.'),
+   run('renew','Keep the deposit there',0,30,28,2,'All 300 BTC remain at risk.')]:
+   [run('rush','Book a rush repair',54,25,16,-3),job('quote','Send a reliability report',20,26,450,70)],deposited),
+ story('gox','2014-02-07','Treasury','Withdrawals frozen','Mt. Gox suspends bitcoin withdrawals on 7 February.',
+  s=>exposed(s)?'Your 300 BTC deposit is stuck. It already left your wallet. Jo can help document the claim, but a recovery could take years.':chose(s,'withdraw','exit')?'Your withdrawal cleared just in time. Kit needs a second pair of eyes on his backup system.':'You have no deposit at risk. Other miners are looking for help setting up backups.',
+  s=>exposed(s)?[offer('claim','File the paperwork',12,'Preserve a claim for a possible recovery in 2024.'),run('work','Put the team back to work',0,30,8,0,'Abandon the claim.')]:
+   [job('audit','Run a backup demonstration',18,26,430,86),run('focus','Bring maintenance forward',24,28,11,-2)],true),
+ story('freight','2014-09-15','Workshop','A pallet without a label','ASIC workshops are competing on power efficiency.',
+  'The depot found your replacement fans in a shipment marked “garden furniture”. You can pay for the van or send Kit on the train.',
+  [run('van','Pay for same-day delivery',95,36,13,-5),run('rail','Buy Kit a ticket',10,25,7,-2)]),
+ story('relay','2015-02-18','Network','The long way round','Miners are experimenting with faster ways to relay blocks.',
+  s=>chose(s,'fork','node')?'Kit’s relay is live. Your test machine got you a free port on the fastest route.':'Kit has a new relay. The fast route has a monthly charge. The public line gets busy.',
+  s=>[run('fast','Take the fast route',chose(s,'fork','node')?0:115,38,14,2),run('public','Tune the public line',12,26,6,0)]),
+ story('apprentice','2015-09-10','Crew','First day on the job','Dedicated mining rooms are replacing improvised home setups.',
+  'Mina arrives with a notebook full of cooling designs. She needs a mentor and enough time to try one. Kit offers to cover her shift.',
+  [run('mentor','Train Mina',25,27,-8,-5,'Mina can lead a cooling project in 2018.'),
+   job('temp','Hire a contractor for the shift',55,33,1175,170)],true),
+ story('coop','2016-03-03','Power','The co-op vote','The next subsidy cut is approaching.',
+  s=>chose(s,'heat','pipe')?'Jo has a vote at the co-op thanks to your greenhouse project. She nominates your mine for the pilot.':'The local energy co-op wants a miner to test a more efficient load profile.',
+  s=>[run('pilot','Join the power pilot',chose(s,'heat','pipe')?0:165,40,10,-15,'Qualify for a grid trial in 2022.'),
+   run('push','Run the older fans flat out',15,31,9,21)]),
+ story('after_cut','2016-09-12','Contract','Half the reward, same deadline','The second halving has cut the block subsidy to 12.5 BTC.',
+  'A pool is putting together its first post-halving report. Its editor has space for a column or a full page.',
+  [job('page','Take the full page',155,36,900,370),job('column','Write the column',25,30,420,85)]),
+ story('warehouse','2017-02-16','Crew','The landlord’s spare key','Hashrate is growing as newer generations of ASICs come online.',
+  'Your landlord offers the empty unit next door for a repair workshop. The rent looks steep. A shared workspace would put Mina in charge.',
+  [run('share','Set up a shared workshop',50,38,13,-4,'Keep a spare bench for the next downturn.'),
+   run('rent','Rent tools by the hour',10,22,7,0)]),
+ story('segwit','2017-08-24','Network','The activation shift','Segregated Witness activates on Bitcoin.',
+  'Kit wants a live feed for his technical talk. Every sat you mine counts towards the demo. He still owes you a pizza.',
+  [job('stream','Stream the test',40,28,330,115,'A successful demo opens a Taproot invitation.'),
+   run('private','Test a private relay',15,28,10,0)]),
+ story('congestion','2017-12-06','Network','The queue fills up','Heavy transaction demand is lifting fee income.',
+  'The fee window is short. Hire a second shift to keep the racks full or take a smaller bet on a busy weekend.',
+  [run('shift','Hire a second shift',45,30,23,12),job('weekend','Quote for the weekend',25,25,230,100)]),
+ story('cooling_lab','2018-04-16','Crew','Mina’s midnight prototype','Cooling costs matter more as the market cools.',
+  s=>chose(s,'apprentice','mentor')?'Mina is back with the design from her notebook. She has kept the first working unit for you.':'Mina’s cooling design is in production. The first units have a waiting list.',
+  s=>[run('prototype','Install Mina’s prototype',chose(s,'apprentice','mentor')?20:215,42,15,-19,'Help Mina build a bigger system in 2025.'),
+   run('clean','Get the crew to clean the filters',18,32,8,-6)]),
+ story('winter','2018-12-15','Community','Lights out on the high street','The bear market is forcing some miners to switch off.',
+  s=>pizzaCrew(s)?'The original pizza crew have a mountain of spare parts. They are meeting in the same booth, under the same broken light.':'The local miners are holding a parts exchange. The venue used to be a pizza shop.',
+  s=>[run('club','Organise a parts exchange',pizzaCrew(s)||chose(s,'warehouse','share')?12:110,38,11,-12,'Bring the community together for the next Pizza Day.'),
+   job('test','Bench-test the surplus',60,34,1150,180)],true),
+ story('flood','2019-05-09','Workshop','Standing room only','Mining operations are spreading across industrial sites.',
+  s=>chose(s,'warehouse','share')?'A leak has soaked the packing room. Your spare bench is still dry.':'A leak has soaked the packing room. Jo has found a workshop across town with space to spare.',
+  s=>[run('bench','Move the repair bench',chose(s,'warehouse','share')?0:95,35,12,3),
+   run('patch','Patch the roof yourself',5,22,4,1)]),
+ story('night_school','2019-10-02','Community','Night school','A growing mining industry needs experienced operators.',
+  'The college needs a mine for a practical exam. Mina says the advanced class can handle twice as much work.',
+  [job('class','Train the advanced class',260,35,850,590,'Pass to recruit graduates in 2023.'),job('intro','Teach the beginners',20,27,360,70)]),
+ story('spares','2020-03-11','Workshop','The last fan in stock','The third halving is two months away.',
+  'The supplier is down to one crate. Do you stock up for a long run or pay by the hour for the current rush?',
+  [run('stock','Reserve the whole crate',155,46,13,-5,'Keep spares for a stranded crew in 2021.'),
+   run('hour','Cover this shift',19,22,9,0)]),
+ story('quiet','2020-08-17','Contract','Silence in the server room','Since May, each new block has paid 6.25 BTC plus fees.',
+  'The data centre wants to prove a small mine can still operate after the cut. Its marketing team has a very optimistic definition of small.',
+  [job('report','Supply a modest sample',18,33,160,70),job('pitch','Back the sales pitch',75,37,420,225)]),
+ story('rally','2021-04-14','Crew','Every rack is booked','Bitcoin has traded above $63,000.',
+  'A travelling crew offers you a service slot between two much larger sites. They can stay longer if you have your own spares.',
+  s=>[run('team','Book the travelling crew',chose(s,'spares','stock')?95:250,33,13,6),job('data','Sell a performance study',80,28,1250,230)]),
+ story('taproot','2021-11-14','Network','The Taproot watch party','Taproot activates at block 709,632.',
+  s=>met(s,'segwit')?'Kit’s audience remembers your SegWit stream. They have covered the cost of your next demo.':'Kit is streaming the activation. A sponsor will pay for a live demonstration of a working mine.',
+  s=>[job('live','Go live with Kit',met(s,'segwit')?0:440,36,2960,880,'A successful stream brings a sponsor back in 2024.'),
+   run('relay','Test a new relay route',85,30,9,2)]),
+ story('grid','2022-05-12','Power','The grid operator calls','Flexible power use is becoming part of mining economics.',
+  s=>chose(s,'coop','pilot')?'The co-op found your old pilot report. It qualifies you for a smaller trial fee.':'The grid operator is recruiting sites that can reduce demand at short notice.',
+  s=>[run('trial','Join the flexible grid trial',chose(s,'coop','pilot')?0:70,25,-6,-38,'Unlock a priority connection in 2025.'),
+   run('solo','Book uninterrupted supply',110,35,13,9)]),
+ story('credit','2022-11-11','Treasury','Payment in advance','Another difficult winter puts pressure on leveraged miners.',
+  'A struggling hosting company needs a reference site. They will release the fee only if you hit the agreed production target.',
+  [job('quarter','Sign the whole contract',580,39,2680,1130),job('month','Take a small booking',60,28,1050,160)]),
+ story('inscriptions','2023-05-08','Network','The inscription rush','Ordinals activity is driving up transaction fees.',
+  s=>met(s,'night_school')&&chose(s,'night_school','class')?'Your old students can cover the night shift. They still remember the alarm code.':'A wave of transactions fills the mempool. There is time for one extra maintenance shift.',
+  s=>[run('extra','Call in the night shift',met(s,'night_school')&&chose(s,'night_school','class')?25:205,36,17,9),
+   job('audit','Provide a fee study',75,30,1350,235)],true),
+ story('winter_heat','2023-10-20','Power','A swimming pool in winter','Some miners are finding customers for waste heat.',
+  'Jo has moved on from tomatoes. The municipal pool is looking for a heating partner. A warm week could spoil the demonstration.',
+  [job('pool','Guarantee a full heat trial',190,36,1320,430,'Complete it to win a final heating contract.'),
+   run('pipes','Test the heat exchanger',70,33,10,-12)]),
+ story('runes','2024-04-14','Network','Six days to the cut','The fourth halving and the launch of Runes are approaching.',
+  s=>met(s,'taproot')?'Kit’s sponsor returns with a paid slot for the halving. They still want a minimum result.':'A journalist wants to follow one mine through the halving. The second half of the shift could be much harder.',
+  s=>[job('show','Film the whole shift',met(s,'taproot')?0:395,35,1080,805),
+   run('sprint','Prioritise the fee rush',85,26,22,14)]),
+ story('recovery','2024-07-12','Treasury','An envelope from 2014','Repayments to Mt. Gox creditors have begun.',
+  s=>chose(s,'gox','claim')?'Jo kept the receipt. Your fictional claim qualifies for a partial recovery. Take the coins or trade the claim for hardware support.':exposed(s)?'You never filed a claim. The broker has nothing for you, but a local group needs a recovery drill.':'You have no frozen balance. Jo is using the news to run a recovery drill at the local club.',
+  s=>chose(s,'gox','claim')?[redeem('refund','Settle the claim',75,'Recover part of the original 300 BTC.'),
+   run('service','Accept a service package',0,40,18,-5,'Give up the cash settlement.')]:
+   [job('drill','Run the drill',30,29,330,100),run('service','Book a system check',24,26,10,-3)],s=>chose(s,'gox','claim')),
+ story('workshop','2024-11-28','Crew','A spare pair of hands','The block subsidy is now 3.125 BTC.',
+  'A campus builder needs experienced operators. Train a team now for a head start on the next expansion, or fill a short order.',
+  [run('crew','Send your team on secondment',30,28,-6,-4,'Reserve a crew for a campus build in 2025.'),
+   job('order','Fill the short order',25,30,315,95)]),
+ story('campus','2025-02-20','Power','First in the connection queue','Large mining campuses compete for reliable power.',
+  s=>chose(s,'grid','trial')?'The grid trial earned you priority. Your team can connect the new cooling loop ahead of schedule.':'The waiting list for a connection runs to three pages. There is a cancellation if you can supply a commissioning crew.',
+  s=>[run('priority','Take the early connection',chose(s,'grid','trial')?0:chose(s,'workshop','crew')?105:295,42,14,-10),
+   job('rent','Test another site’s equipment',100,34,1600,270)],true),
+ story('reunion','2025-05-22','Community','Fifteen years, same order','Bitcoin Pizza Day turns fifteen.',
+  s=>regular(s)?'Jo still has your table reservation. The old crew have a rack of loan machines and a single rule. No pineapple.':'The pizza shop is full of miners. Jo wants a live production counter beside the menu.',
+  s=>[...(regular(s)?[run('friends','Plug in the crew’s loan machines',0,32,6,8)]:[]),
+   job('party','Power the pizza counter',90,30,2450,270),run('parts','Buy spare fans at the meetup',140,25,6,-5)]),
+ story('design','2025-11-12','Crew','The notebook, revisited','Cooling is a central part of operating at campus scale.',
+  s=>chose(s,'cooling_lab','prototype')?'Mina opens the same battered notebook. Your prototype data saved her a year of testing. She offers you her new design at cost.':'Mina has a campus cooling system ready for a first run. Installation will tie up the service team.',
+  s=>[job('stress','Certify the new campus design',575,32,7050,1210),
+   run('lab','Commission Mina’s system',chose(s,'cooling_lab','prototype')?190:535,38,7,-17),
+   job('measure','Provide an independent benchmark',225,28,4900,490)]),
+ story('last_job','2026-01-23','Contract','The last big order','Less than eight months remain until the wallet is scored.',
+  s=>met(s,'winter_heat')?'The swimming pool wants an encore. Jo negotiated a waiver on your fee.':'A heat customer has one contract left before winter. The larger guarantee comes with a bigger fee.',
+  s=>[job('large','Commit to the full order',met(s,'winter_heat')?0:480,32,6100,950),
+   job('small','Take the smaller guarantee',70,28,3200,190)]),
+ story('finish_line','2026-07-02','Treasury','One final shift','On 5 September the only thing that counts is the wallet after bills.',
+  'The crew can squeeze in a final sprint. Check your remaining game time before spending coins. Selling idle rigs is still an option.',
+  [run('sprint','Bring the whole crew back',210,19,12,16),run('short','Book a short shift',65,12,6,5)],true),
+];
+
+for(const d of DILEMMAS){
+ const at=(d.year-2009)*YEAR_SECONDS;
+ const day=new Date(Math.round(START+at/YEAR_SECONDS*YEAR_MS)).toISOString().slice(0,10);
+ const hardware=offer('buy',d.acceptLabel,d.cost/1e8);
+ stories.push({...story(d.id,day,'Hardware',d.title,
+  d.delayChance?'Commercial SHA-256 ASICs are entering the market.':'China’s mining crackdown forces operators to relocate equipment.',
+  d.text,[hardware],true),at,deal:d});
+}
+const DECISIONS=stories.sort((a,b)=>a.at-b.at);
+for(const [i,event] of DECISIONS.entries()){
+ event.end=Math.min(event.at+35,DECISIONS[i+1]?.at??finish,finish);
+}
+const BY_ID=Object.fromEntries(DECISIONS.map(e=>[e.id,e]));
+const PROMPT_MODES=['major','all','quiet'];
+function choicesFor(s,event){
+ const options=typeof event.options==='function'?event.options(s):event.options;
+ return [...options,offer('pass',event.deal?.declineLabel||'Pass this time',0,'Keep your current setup.')];
+}
+function currentDecision(s){
+ if(s.campaign.result)return null;
+ const e=DECISIONS.find(item=>s.elapsed>=item.at&&s.elapsed<item.end);
+ if(!e||s.decisions[e.id]||s.dilemmas.includes(e.id))return null;
+ return e;
+}
+function promptDecision(s){
+ if(s.paused)return null;
+ const e=currentDecision(s);
+ if(!e)return null;
+ if(s.reviewing===e.id)return e;
+ if(s.deferred===e.id||s.promptMode==='quiet')return null;
+ const major=typeof e.major==='function'?e.major(s):e.major;
+ return s.promptMode==='all'||major?e:null;
+}
+
+return {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS,DECISIONS,BY_ID,PROMPT_MODES,choicesFor,currentDecision,promptDecision};})();
+const G=(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS,DECISIONS,BY_ID,PROMPT_MODES,choicesFor,currentDecision,promptDecision}=D;const {PRICE_HISTORY}=P;
 const number = (n,d=1)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(n);
 function signedNumber(n,d=1){const text=number(Math.abs(n),d);if(!n||text==='0')return text;return (n>0?'+':'-')+text;}
 function compact(n) { const a=Math.abs(n); for(const [v,u] of [[1e15,'Q'],[1e12,'T'],[1e9,'bn'],[1e6,'M'],[1e3,'K']]) if(a>=v)return number(n/v,a/v<10?2:1)+u; return number(n,0); }
 function hash(n){const units=['H/s','KH/s','MH/s','GH/s','TH/s','PH/s','EH/s'];let i=0;while(n>=1000&&i<6){n/=1000;i++;}return number(n,n<10?2:1)+' '+units[i];}
 function watts(n){return n>=1e6?number(n/1e6,2)+' MW':n>=1000?number(n/1000,2)+' kW':number(n,0)+' W';}
 function duration(n){n=Math.max(0,Math.ceil(n));return n>=3600?`${Math.floor(n/3600)}h ${Math.floor(n%3600/60)}m`:`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;}
-function initial(seed=Date.now()){return {version:1,campaign:{id:CAMPAIGN_ID,result:null},elapsed:0,activeTime:0,sats:0,earned:0,hashes:0,clicks:0,blocks:0,halvings:0,jackpots:0,bonusEarned:0,energySpent:0,debt:0,difficulty:1,nextAdjustment:FIRST_RETARGET,lastAdjustment:0,owned:{laptop:1},disabled:{},buyFactor:{},facility:0,energy:'grid',energyOwned:['grid'],upgrades:[],achievements:[],rng:seed>>>0||1701,paused:false,mining:true,pool:false,tuning:'stock',dilemmas:[],pendingDeliveries:[],sound:false,rulesUpdated:false,savedAt:Date.now(),log:[]};}
+function initial(seed=Date.now()){return {version:1,campaign:{id:CAMPAIGN_ID,result:null},elapsed:0,activeTime:0,sats:0,earned:0,hashes:0,clicks:0,blocks:0,halvings:0,jackpots:0,bonusEarned:0,energySpent:0,debt:0,difficulty:1,nextAdjustment:FIRST_RETARGET,lastAdjustment:0,owned:{laptop:1},disabled:{},buyFactor:{},facility:0,energy:'grid',energyOwned:['grid'],upgrades:[],achievements:[],rng:seed>>>0||1701,paused:false,mining:true,pool:false,tuning:'stock',dilemmas:[],decisions:{},effects:[],promptMode:'major',deferred:null,reviewing:null,pendingDeliveries:[],sound:false,rulesUpdated:false,savedAt:Date.now(),log:[]};}
 function random(s){let x=(s.rng>>>0)||1701;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0||1701;return (s.rng+.5)/4294967296;}
 function year(s){return 2009+s.elapsed/YEAR_SECONDS;}
 function date(s){return START+s.elapsed/YEAR_SECONDS*YEAR_MS;}
@@ -1295,19 +1588,29 @@ function tuningUnlocked(s){return year(s)>=TUNING_UNLOCK_YEAR;}
 function tuningMode(s){if(!tuningUnlocked(s))return TUNING[1];return TUNING.find(t=>t.id===s.tuning)||TUNING[1];}
 function setTuning(s,id){if(campaignDone(s)||s.paused||!tuningUnlocked(s))return false;if(!TUNING.some(t=>t.id===id))return false;s.tuning=id;return true;}
 function halvingInfo(s){const t=date(s),i=HALVINGS.findIndex(d=>d>t);const idx=i<0?HALVINGS.length:i;const next=i<0?HALVINGS[HALVINGS.length-1]+YEAR_MS*4*(idx-HALVINGS.length+1):HALVINGS[i];const prev=idx===0?START:HALVINGS[Math.min(idx-1,HALVINGS.length-1)];return {seconds:Math.max(0,(next-t)/YEAR_MS*YEAR_SECONDS),progress:Math.min(1,Math.max(0,(t-prev)/(next-prev))),height:Math.floor((idx+(t-prev)/(next-prev))*210000),nextHeight:(idx+1)*210000,projected:idx>=4};}
+function modifiers(s,time){
+ let hash=1,power=1,until=Infinity;
+ for(const e of s.effects){
+  if(time>=e.until)continue;
+  until=Math.min(until,e.until);
+  if(e.hash)hash*=1+e.hash/100;
+  if(e.power)power*=1+e.power/100;
+ }
+ return {hash,power,until};
+}
 function metrics(s){
  let raw=0,power=0,stage=0,units=0;for(const h of HARDWARE){const n=(s.owned[h.id]||0)-(s.disabled[h.id]||0);raw+=n*h.hash;power+=n*h.watts;units+=n;if(n>0)stage=Math.max(stage,h.stage);}
  const supply=ENERGY.find(e=>e.id===s.energy)||ENERGY[0];const overhead=s.elapsed<FREE_POWER_END?1:s.upgrades.includes('cooling')?1.05:1.15;
  const uptime=supply.uptime*(s.upgrades.includes('balancing')?.997:1);const rate=supply.rate*(s.upgrades.includes('balancing')?.8:1);
- const tune=tuningMode(s);
+ const tune=tuningMode(s),boost=modifiers(s,s.elapsed);
  const running=s.mining!==false&&!s.paused&&!campaignDone(s);
- const usage=running?power*overhead*uptime*tune.powerMult:0;
+ const usage=running?power*overhead*uptime*tune.powerMult*boost.power:0;
  const usd=historicalPrice(date(s)).usd;
  // Power follows the campaign clock, using the same daily BTC/USD observation
  // as the wallet. Home covers the experimental setup before the 2011 GPU era.
  const hoursPerSecond=YEAR_MS/3600000/YEAR_SECONDS;
  const cost=s.elapsed<FREE_POWER_END||!usd?0:usage/1000*rate*hoursPerSecond*1e8/usd;
- const hashrate=running?raw*uptime*tune.hashMult:0;
+ const hashrate=running?raw*uptime*tune.hashMult*boost.hash:0;
  const blocksPerSecond=hashrate*HASH_ACCEL/(4294967296*s.difficulty);
  const pooled=Boolean(s.pool&&poolUnlocked(s));
  const feeMult=pooled?1-POOL_FEE:1;
@@ -1328,14 +1631,17 @@ function projectedPayback(s,h,m=hardwareEconomics(s,h)){
  const end=s.elapsed<FREE_POWER_END?FREE_POWER_END:END_SECONDS;
  const spike=activeFeeSpike(s);
  const feeEnd=spike?(spike.end-2009)*YEAR_SECONDS:Infinity;
- const baseRate=m.gross*s.difficulty/blockPayout(s);
+ const now=modifiers(s,s.elapsed);
+ const baseRate=m.gross*s.difficulty/blockPayout(s)/now.hash;
+ const baseCost=m.cost/now.power;
  let left=price(s,h),difficulty=s.difficulty,retarget=nextRetarget(s.elapsed);
  let subsidy=reward(s),halving=s.halvings;
  for(let t=s.elapsed;t<end;){
   const cut=halving<HALVINGS.length?(HALVINGS[halving]-START)/YEAR_MS*YEAR_SECONDS:Infinity;
-  const until=Math.min(retarget,Math.max(cut,t),t<feeEnd?feeEnd:Infinity,end);
+  const boost=modifiers(s,t);
+  const until=Math.min(boost.until,retarget,Math.max(cut,t),t<feeEnd?feeEnd:Infinity,end);
   const payout=spike&&t<feeEnd?Math.floor(subsidy*(1+spike.bonus)):subsidy;
-  const net=baseRate*payout/difficulty-m.cost;
+  const net=baseRate*payout*boost.hash/difficulty-baseCost*boost.power;
   if(net>0&&left<=net*(until-t))return t-s.elapsed+left/net;
   left-=net*(until-t);
   t=until;
@@ -1457,6 +1763,7 @@ function resolveDilemma(s,id,accept){
  if(!d)return {ok:false,reason:'Unknown event'};
  s.dilemmas=s.dilemmas||[];
  if(s.dilemmas.includes(id))return {ok:false,reason:'Already resolved'};
+ if(currentDecision(s)?.id!==id)return {ok:false,reason:'Offer unavailable'};
  if(!accept){s.dilemmas.push(id);return {ok:true,accepted:false};}
  if(s.debt>0)return {ok:false,reason:'Clear power bill first'};
  if(s.sats<d.cost)return {ok:false,reason:'Not enough BTC'};
@@ -1519,16 +1826,98 @@ function award(s,count,events){if(!count)return;s.blocks+=count;const base=block
 function achievements(s){const found=[];for(const a of ACHIEVEMENTS)if(!s.achievements.includes(a.id)&&a.check(s)){s.achievements.push(a.id);found.push({type:'achievement',id:a.id});}return found;}
 // Tapping inspects the software's work; it never adds hashrate or free revenue.
 function manual(s){if(campaignDone(s))return [];if(s.elapsed>=END_SECONDS)return finishCampaign(s);if(s.paused||!metrics(s).hashrate)return [];s.clicks++;return [];}
-function tick(s,delta){
+// Saves carry choice ids and evidence of outcomes. Timers and rates are
+// always reconstructed from the catalogue, never from imported multipliers.
+function startEffect(s,event,option,record){
+ const until=Math.min(record.at+option.seconds,END_SECONDS);
+ s.effects.push({...option,event:event.id,until});
+}
+function decisionBlocker(s,option){
+ if(s.paused||campaignDone(s))return 'Resume to decide';
+ if(option.cost&&s.debt>0)return 'Clear your power bill first';
+ if(s.sats<option.cost)return 'Need '+btcAmount(option.cost-s.sats)+' more';
+ return '';
+}
+function resolveDecision(s,id,key){
+ const event=currentDecision(s);
+ if(!event||event.id!==id)return {ok:false,reason:'Offer unavailable'};
+ const option=choicesFor(s,event).find(o=>o.id===key);
+ if(!option)return {ok:false,reason:'Choice unavailable'};
+ const reason=decisionBlocker(s,option);
+ if(reason)return {ok:false,reason};
+ const record={choice:key,at:s.elapsed};
+ let result={ok:true};
+ if(event.deal){
+  result=resolveDilemma(s,id,key==='buy');
+  if(!result.ok)return result;
+  if(result.delayed)record.delayed=true;
+ }else{
+  s.sats-=option.cost;
+  if(option.target)record.baseline=s.earned;
+  else if(option.payment)credit(s,option.payment,false);
+  if(option.seconds)startEffect(s,event,option,record);
+ }
+ s.decisions[id]=record;
+ s.reviewing=null;
+ s.deferred=null;
+ return {...result,option};
+}
+function settleEffects(s,events){
+ for(let i=s.effects.length-1;i>=0;i--){
+  const effect=s.effects[i],record=s.decisions[effect.event];
+  if(effect.target&&s.earned-record.baseline>=effect.target){
+   record.status='paid';
+   credit(s,effect.payment,false);
+  }else if(s.elapsed>=effect.until-1e-8){
+   if(effect.target)record.status='missed';
+  }else continue;
+  s.effects.splice(i,1);
+  events.push({type:'settled',id:effect.event,status:record.status,payment:record.status==='paid'?effect.payment:0});
+ }
+}
+function loadDecisions(s,x){
+ if(PROMPT_MODES.includes(x.promptMode))s.promptMode=x.promptMode;
+ const records=x.decisions===undefined?{}:x.decisions;
+ if(!records||typeof records!=='object'||Array.isArray(records))return false;
+ // Validate in story order so conditional offers use the same earlier choices.
+ for(const e of DECISIONS){
+  const r=records[e.id];
+  if(r===undefined)continue;
+  if(!r||!Number.isFinite(r.at)||r.at<e.at||r.at>=e.end||r.at>s.elapsed)return false;
+  const o=choicesFor(s,e).find(o=>o.id===r.choice);
+  if(!o||(e.deal&&!s.dilemmas.includes(e.id)))return false;
+  const record={choice:o.id,at:r.at};
+  if(e.deal?.delayChance&&o.id==='buy'&&r.delayed===true)record.delayed=true;
+  const active=s.elapsed<Math.min(r.at+o.seconds,END_SECONDS)-1e-8;
+  if(o.target){
+   if(!Number.isFinite(r.baseline)||r.baseline<0||r.baseline>s.earned)return false;
+   record.baseline=r.baseline;
+   if(r.status==='paid'&&s.earned-r.baseline>=o.target)record.status='paid';
+   else if(r.status==='missed'&&!active)record.status='missed';
+   else if(r.status!==undefined||!active||s.earned-r.baseline>=o.target)return false;
+  }
+  if(active&&!record.status)startEffect(s,e,o,record);
+  s.decisions[e.id]=record;
+ }
+ if(Object.keys(s.decisions).length!==Object.keys(records).length)return false;
+ const current=currentDecision(s);
+ if(current&&current.id===x.deferred)s.deferred=current.id;
+ if(current&&current.id===x.reviewing)s.reviewing=current.id;
+ return true;
+}
+
+function tick(s,delta,interactive=false){
  if(campaignDone(s)||!Number.isFinite(delta)||delta<=0)return [];
  if(s.elapsed>=END_SECONDS)return finishCampaign(s);
  if(s.paused)return [];
  const events=[];let left=Math.min(delta,60);
  while(left>1e-8){
+  if(interactive&&promptDecision(s))break;
   // A slow frame or an offline tick must not mine through a retarget at
   // the previous difficulty. A stale adjustment from a save fires below.
   const untilRetarget=s.nextAdjustment>s.elapsed?s.nextAdjustment-s.elapsed:Infinity;
-  const dt=Math.min(left,1,untilRetarget,END_SECONDS-s.elapsed),oldEra=eraIndex(s),oldSpike=activeFeeSpike(s)?.id||null,oldMoment=latestHistoryMoment(s);
+  const untilEffect=modifiers(s,s.elapsed).until-s.elapsed;
+  const dt=Math.min(left,1,untilRetarget,untilEffect,END_SECONDS-s.elapsed),oldEra=eraIndex(s),oldSpike=activeFeeSpike(s)?.id||null,oldMoment=latestHistoryMoment(s);
   const m=metrics(s);bill(s,m.cost*dt);s.hashes+=m.hashrate*dt;
   if(m.pooled){
    if(m.gross>0)credit(s,m.gross*dt,true);
@@ -1539,6 +1928,7 @@ function tick(s,delta){
   // Hash attempts remain independent; this never guarantees a discovery.
   if(s.blocks>0||s.elapsed>0)s.elapsed+=dt;
   s.activeTime+=dt;left-=dt;
+  if(s.effects.length)settleEffects(s,events);
   if(Array.isArray(s.pendingDeliveries)&&s.pendingDeliveries.length){
    const remaining=[];
    for(const p of s.pendingDeliveries){
@@ -1561,24 +1951,22 @@ function tick(s,delta){
    events.push({type:'difficulty',percent:s.lastAdjustment});
   }
   if(eraIndex(s)>oldEra)events.push({type:'era',index:eraIndex(s)});
-  for(const d of DILEMMAS){
-   if(year(s)>=d.year&&!(s.dilemmas||[]).includes(d.id)&&!events.some(e=>e.type==='dilemma'&&e.dilemma.id===d.id)){
-    events.push({type:'dilemma',dilemma:d});
-   }
-  }
   if(s.elapsed>=END_SECONDS-1e-8){s.elapsed=END_SECONDS;events.push(...finishCampaign(s));break;}
  }
  return [...events,...achievements(s)];
 }
-function offline(s,seconds){
+function offline(s,seconds,interactive=false){
  if(campaignDone(s)||s.paused||!Number.isFinite(seconds))return null;
  if(s.elapsed>=END_SECONDS){finishCampaign(s);return null;}
  const dt=Math.min(OFFLINE_CAP,Math.max(0,seconds));if(dt<=0)return null;
  const before={time:s.activeTime,blocks:s.blocks,earned:s.earned,cost:s.energySpent};
- for(let left=dt;left>0&&!campaignDone(s);left-=60)tick(s,Math.min(60,left));
+ for(let left=dt;left>0&&!campaignDone(s);left-=60){
+  tick(s,Math.min(60,left),interactive);
+  if(interactive&&promptDecision(s))break;
+ }
  return {seconds:s.activeTime-before.time,blocks:s.blocks-before.blocks,earned:s.earned-before.earned,cost:s.energySpent-before.cost,pooled:Boolean(s.pool&&poolUnlocked(s))};
 }
-function serialize(s,now=Date.now()){return JSON.stringify({...s,savedAt:now});}
+function serialize(s,now=Date.now()){return JSON.stringify({...s,effects:undefined,savedAt:now});}
 function parseSave(raw){try{if(typeof raw!=='string'||raw.length>200000)return null;const x=JSON.parse(raw);if(!x||x.version!==1)return null;const s=initial();for(const k of ['elapsed','activeTime','sats','earned','hashes','clicks','blocks','halvings','jackpots','bonusEarned','energySpent','debt','difficulty','nextAdjustment','lastAdjustment','rng','savedAt']){if(typeof x[k]!=='number'||!Number.isFinite(x[k])||(k==='lastAdjustment'?x[k]<-100:x[k]<0)||x[k]>1e35)return null;s[k]=x[k];}
  // A zero seed locks xorshift at zero. Repair it; do not reject the rest of the save.
  if(!Number.isInteger(s.rng)||s.rng<1||s.rng>4294967295)s.rng=1701;
@@ -1620,13 +2008,14 @@ function parseSave(raw){try{if(typeof raw!=='string'||raw.length>200000)return n
   // Preserve every resource; invite a fresh scored run instead of inventing a win.
   s.campaign={id:CAMPAIGN_ID,result:'legacy'};
  }
+ if(!loadDecisions(s,x))return null;
  if(campaignDone(s))s.paused=true;
  if(x.resultSeen===true&&campaignDone(s))s.resultSeen=true;
  s.log=Array.isArray(x.log)?x.log.filter(l=>l&&typeof l.text==='string'&&l.text.length<300&&typeof l.time==='number').slice(0,25):[];return s;
  }catch{return null;}}
 
-return {number,signedNumber,compact,hash,watts,duration,initial,random,year,date,bitcoin,btcAmount,usdAmount,yearTime,anchorPrice,usdToSats,priceFactor,floatSats,costUsd,facilityCost,energyCost,upgradeCost,usdNow,exactSats,dollars,historicalPrice,priceWindow,latestHistoryMoment,valuation,campaignDone,campaignInfo,eraIndex,curve,reward,activeFeeSpike,blockPayout,poolUnlocked,setPool,tuningUnlocked,tuningMode,setTuning,halvingInfo,metrics,hardwareEconomics,paybackSeconds,projectedPayback,setMining,basePrice,price,priceUsd,sellValue,canBuy,buy,buyFacility,buyUpgrade,setEnergy,nextHardwareToggle,toggleHardware,setHardwareActive,adjustHardware,unprofitableModels,shutdownUnprofitable,sell,sellAll,sellUnprofitable,resolveDilemma,shopAlerts,discoveries,achievements,manual,tick,offline,serialize,parseSave};})();
-(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;
+return {number,signedNumber,compact,hash,watts,duration,initial,random,year,date,bitcoin,btcAmount,usdAmount,yearTime,anchorPrice,usdToSats,priceFactor,floatSats,costUsd,facilityCost,energyCost,upgradeCost,usdNow,exactSats,dollars,historicalPrice,priceWindow,latestHistoryMoment,valuation,campaignDone,campaignInfo,eraIndex,curve,reward,activeFeeSpike,blockPayout,poolUnlocked,setPool,tuningUnlocked,tuningMode,setTuning,halvingInfo,metrics,hardwareEconomics,paybackSeconds,projectedPayback,setMining,basePrice,price,priceUsd,sellValue,canBuy,buy,buyFacility,buyUpgrade,setEnergy,nextHardwareToggle,toggleHardware,setHardwareActive,adjustHardware,unprofitableModels,shutdownUnprofitable,sell,sellAll,sellUnprofitable,resolveDilemma,shopAlerts,discoveries,achievements,manual,decisionBlocker,resolveDecision,tick,offline,serialize,parseSave};})();
+(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS,DECISIONS,BY_ID,PROMPT_MODES,choicesFor,currentDecision,promptDecision}=D;
 const $=id=>document.getElementById(id);
 const paths={coin:'M12 2v20M8 5h6a4 4 0 0 1 0 8H8m0-8v14h7a3 3 0 0 0 0-6',activity:'M2 12h4l3-8 6 16 3-8h4',network:'M8 4h8v5H8zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4M6 16v-3h12v3',cut:'M9 9l12 12M9 15l12-12M3 3h3l3 3v3H6L3 6zM3 15h3l3 3v3H6l-3-3z',cpu:'M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4',box:'M3 6l9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12',server:'M4 3h16v7H4zM4 14h16v7H4zM7 6h.01M7 17h.01M13 6h4M13 17h4',bolt:'M13 2L4 14h7l-1 8 10-13h-8z',globe:'M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20',award:'M12 2l3 2h4v4l2 3-2 3v4h-4l-3 2-3-2H5v-4l-2-3 2-3V4h4zM9 11l2 2 4-4',hash:'M5 9h14M4 15h14M10 3L6 21M18 3l-4 18',clock:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7v5l3 2',book:'M12 5C8 2 5 3 2 4v16c4-2 6-2 10 0 4-2 6-2 10 0V4c-3-1-6-2-10 1zM12 5v15',wrench:'M14 3l-3 4 2 4 4 1 4-3a7 7 0 0 1-9 7l-6 6-4-4 6-6a7 7 0 0 1 6-9',volume:'M3 9h4l5-4v14l-5-4H3zM16 8c3 2 3 6 0 8M19 4c6 5 6 11 0 16',mute:'M3 9h4l5-4v14l-5-4H3zM17 9l5 6M22 9l-5 6',pause:'M7 4h3v16H7zM14 4h3v16h-3z',play:'M6 3l15 9-15 9z',settings:'M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8',check:'M5 12l4 4L19 6',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',close:'M6 6l12 12M18 6L6 18',arrow:'M5 12h14M14 7l5 5-5 5',home:'M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7'};
 const icon=(name)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.box}"/></svg>`;
@@ -1636,7 +2025,7 @@ const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let state=G.initial(),storageOK=true,loadProblem=false,loaded=false;
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const parsed=G.parseSave(raw);if(parsed){state=parsed;loaded=true;}else loadProblem=true;}}catch{storageOK=false;}
-let shop='hardware',recordsTab='achievements',speed=1,shopSignature='',currentEra=-1,currentStage=-1,lastSparkDate='',lastMomentDate='',lastClick=0,gameTime=performance.now(),refreshTime=0,saveTime=0,hiddenAt=document.hidden?Date.now():null,audioContext=null,majorQueue=[],outdatedTab=false,storageDirty=false,seenDilemmas=new Set();
+let shop='hardware',recordsTab='achievements',speed=1,shopSignature='',currentEra=-1,currentStage=-1,lastSparkDate='',lastMomentDate='',lastClick=0,gameTime=performance.now(),refreshTime=0,saveTime=0,hiddenAt=document.hidden?Date.now():null,audioContext=null,majorQueue=[],outdatedTab=false,storageDirty=false;
 const modal=$('modal');
 $('game-version').textContent='v'+GAME_VERSION;$('game-version').title='Hashrate Hero version '+GAME_VERSION;
 $('field-notes').innerHTML=icon('book');
@@ -1744,11 +2133,139 @@ function floatPop(text,kind=''){
  setTimeout(()=>el.remove(),1250);
 }
 function openModal(title,body,actions='',className=''){
+ modal.scrollTop=0;
  modal.className=className;
  $('modal-content').innerHTML=`<div class="modal-top"><h2>${title}</h2><button type="button" class="icon-button" data-close aria-label="Close dialog">${icon('close')}</button></div><div class="modal-copy">${body}</div>${actions?`<div class="modal-actions">${actions}</div>`:''}`;
  if(!modal.open)modal.showModal();
 }
 function dilemmaRetail(d){const h=HARDWARE.find(x=>x.id===d.rewardHardware);if(!h)return 0;let total=0,owned=state.owned[h.id]||0;for(let i=0;i<d.rewardCount;i++)total+=G.price({...state,owned:{...state.owned,[h.id]:owned+i}},h);return total;}
+// Decision desk. Only the active offer can be accepted. The journal remains
+// available after expiry, including after the final score has been recorded.
+const eventIcons={Workshop:'cpu',Pool:'network',Treasury:'coin',Community:'award',Network:'network',Power:'bolt',Contract:'activity',Crew:'award',Hardware:'box'};
+const decisionTime=t=>Math.max(0,Math.ceil(t-state.elapsed))+'s';
+const minedFor=e=>Math.min(e.target,Math.max(0,state.earned-state.decisions[e.event].baseline));
+function modifiersText(o){
+ return [o.hash?G.signedNumber(o.hash,0)+'% hash':'',o.power?G.signedNumber(o.power,0)+'% power':''].filter(Boolean).join(' · ');
+}
+function liveEffect(e){
+ const label=e.target?G.btcAmount(minedFor(e))+' / '+G.btcAmount(e.target):modifiersText(e);
+ return label+' · '+decisionTime(e.until);
+}
+function renderDecisionDesk(){
+ const event=currentDecision(state),next=DECISIONS.find(e=>e.at>state.elapsed);
+ const active=state.effects.find(e=>e.target)||state.effects[0];
+ const desk=$('decision-desk');
+ desk.classList.toggle('waiting',Boolean(event));
+ desk.classList.toggle('in-progress',Boolean(active&&!event));
+ const nextLabel=next?'Next decision · '+friendlyDate(next.day):'Decision journal';
+ $('decision-label').textContent=event?event.title:active?liveEffect(active):nextLabel;
+ $('decision-clock').textContent=event?'Review · '+decisionTime(event.end):active?'Details':'';
+ $('decision-now').title=event?'Review this decision before the timer runs out':'Open the decision journal';
+ $('decision-count').textContent=Object.keys(state.decisions).length;
+ const meter=$('decision-meter');
+ const fraction=event?(event.end-state.elapsed)/(event.end-event.at):active?active.target?minedFor(active)/active.target:(active.until-state.elapsed)/active.seconds:0;
+ meter.style.transform='scaleX('+Math.min(1,Math.max(0,fraction))+')';
+}
+function choiceTerms(o,record=null){
+ const parts=[];
+ if(o.target)parts.push('Mine '+G.btcAmount(o.target)+' in '+o.seconds+'s to earn '+G.btcAmount(o.payment)+'.');
+ else if(o.payment)parts.push('Receive '+G.btcAmount(o.payment)+'.');
+ if(o.hash||o.power){
+  const seconds=Math.min(o.seconds,Math.ceil(G.campaignInfo(state).remaining+state.elapsed-(record?.at??state.elapsed)));
+  parts.push(modifiersText(o)+' for '+seconds+'s.');
+ }
+ if(o.note)parts.push(o.note);
+ return parts.join(' ');
+}
+function hardwareTerms(d){
+ const retail=dilemmaRetail(d),h=HARDWARE.find(x=>x.id===d.rewardHardware),m=G.metrics(state);
+ const room=m.capacity-m.baseWatts>=h.watts*d.rewardCount;
+ return `<p class="hardware-terms">Shop today <strong>${G.btcAmount(retail)}</strong> · Needs ${G.watts(h.watts*d.rewardCount)}${room?'':' · Excess units arrive switched off.'}${d.delayChance?'<br>Delivery risk · '+Math.round(d.delayChance*100)+'% chance of a '+d.delaySeconds+'s delay. Otherwise ships immediately.':''}</p>`;
+}
+function showDecision(e){
+ if(!e||outdatedTab||loadProblem)return;
+ state.reviewing=e.id;
+ state.deferred=null;
+ const text=typeof e.brief==='function'?e.brief(state):e.brief;
+ const options=choicesFor(state,e);
+ const contracts=options.some(o=>o.target),gross=G.metrics(state).gross;
+ const choices=options.map(o=>{
+  const blocked=G.decisionBlocker(state,o);
+  const pace=o.target?o.target/o.seconds:0;
+  const requirement=pace?`<small class="${gross>=pace?'positive':'pace-warning'}">Needs ${G.number(Math.ceil(pace/1e6)/100,2)} BTC/s · ${gross>=pace?'On pace':'Below pace'}</small>`:'';
+  const fee=o.cost?'−'+G.btcAmount(o.cost):o.payment&&!o.target?'+'+G.btcAmount(o.payment):o.id==='pass'?'':'Free';
+  return `<button type="button" class="decision-choice ${o.id==='pass'?'pass-choice':''}" data-decision="${e.id}" data-choice="${o.id}" ${blocked?'disabled':''}>
+   <span><strong>${o.label}</strong><b>${fee}</b></span>
+   ${o.id!=='pass'?'<small>'+choiceTerms(o)+'</small>':''}${requirement}${blocked?'<small class="negative">'+blocked+'</small>':''}
+  </button>`;
+ }).join('');
+ const income=contracts?`<span>Est. <b>${G.btcAmount(gross)}/s</b></span>`:'';
+ openModal(e.title,`<div class="decision-tape">${icon(eventIcons[e.category])} <b>${e.category}</b><span>${friendlyDate(e.day)}</span></div>
+  <p class="decision-history">${e.history}</p>
+  <p class="decision-brief">${text}</p>${e.deal?hardwareTerms(e.deal):''}
+  <div class="decision-funds"><span>Wallet <b>${G.btcAmount(state.sats)}</b></span>${income}<span>${icon('clock')} Clock stopped</span></div>
+  <div class="decision-options">${choices}</div>
+  <p class="decision-hint">${contracts?'Only new mining income counts. Rates can change. Miss the target and you lose the fee. ':''}Times are in game seconds. Close to keep playing. Offer expires in ${decisionTime(e.end)}.</p>`,'','decision-dialog');
+ save();
+}
+function deferDecision(){
+ if(!state.reviewing)return;
+ state.deferred=state.reviewing;
+ state.reviewing=null;
+ save();
+}
+function takeDecision(b){
+ if(outdatedTab||loadProblem||!modal.open||state.reviewing!==b.dataset.decision)return;
+ const id=b.dataset.decision;
+ const res=G.resolveDecision(state,id,b.dataset.choice);
+ if(!res.ok){showDecision(currentDecision(state));return;}
+ const o=res.option;
+ let message=choiceTerms(o);
+ if(res.delayed)message='Factory delay. Delivery in '+res.delaySeconds+' game seconds.';
+ else if(res.hardware)message=res.count+'× '+res.hardware.name+' delivered.'+(res.storedOff?' Check capacity in Fleet.':'');
+ if(o.id!=='pass')sound('buy');
+ if(res.hardware&&!res.delayed)spawnBurst('#7bd897',22,1);
+ modal.close();
+ addLog(BY_ID[id].title+' · '+o.label);
+ changed();
+ if(o.id!=='pass')toast(o.label,message||'Choice recorded.',eventIcons[BY_ID[id].category]);
+}
+function decisionSummary(){
+ const records=Object.values(state.decisions);
+ const paid=records.filter(r=>r.status==='paid').length;
+ return `${records.length} decision${records.length===1?'':'s'} · ${paid} contract${paid===1?'':'s'} met`;
+}
+function decisionJournal(){
+ const rows=DECISIONS.filter(e=>state.decisions[e.id]).reverse().map(e=>{
+  const r=state.decisions[e.id],o=choicesFor(state,e).find(x=>x.id===r.choice);
+  const active=state.effects.find(x=>x.event===e.id);
+  let outcome=o.id==='pass'?'Passed':active?liveEffect(active):r.status==='paid'?'Target met · +'+G.btcAmount(o.payment):r.status==='missed'?'Target missed':o.payment?'Recovered '+G.btcAmount(o.payment):o.seconds?'Shift complete':'Recorded';
+  if(e.id==='exchange'&&o.id==='deposit'){
+   const settlement=state.decisions.recovery?.choice;
+   outcome=state.decisions.withdraw?.choice==='exit'?'Withdrawn in full':settlement==='refund'?'75 BTC recovered':settlement==='service'?'Settled for support':state.elapsed>=BY_ID.gox.at?'Deposit frozen':'300 BTC on deposit';
+  }
+  if(e.id==='gox'&&o.id==='claim')outcome=state.decisions.recovery?.choice==='refund'||state.decisions.recovery?.choice==='service'?'Settled':state.elapsed>=BY_ID.recovery.end?'Claim expired':'Claim filed';
+  if(e.deal&&o.id==='buy')outcome=state.pendingDeliveries.some(x=>x.id===e.id)?'In transit':r.delayed?'Delivered after delay':'Delivered';
+  return `<article class="decision-entry"><div><time>${friendlyDate(e.day)}</time><b class="${r.status==='missed'?'negative':''}">${outcome}</b></div>
+    <strong>${e.title}</strong><p>${o.label}${o.cost?' · −'+G.btcAmount(o.cost):''}</p>
+    ${o.id!=='pass'?'<small>'+choiceTerms(o,r)+'</small>':''}</article>`;
+ }).join('');
+ const e=currentDecision(state),next=DECISIONS.find(x=>x.at>state.elapsed);
+ const current=e?`<button class="decision-choice" type="button" data-review="${e.id}"><span>Review · ${e.title}<b>${decisionTime(e.end)}</b></span></button>`:next?`<p>Next decision on ${friendlyDate(next.day)}.</p>`:'';
+ return `<div class="journal-head">${decisionSummary()}</div>${current}${rows||'<p>Choices appear here as you play. Your crew remembers what you do. Watch for new offers on the mining screen.</p>'}`;
+}
+function decisionSettings(){
+ const modes={major:'Big decisions',all:'Every offer',quiet:'Never'};
+ return `<div class="setting-row"><div><strong>Pause for decisions</strong><p>Other offers stay on the mining screen until their timer runs out. Automatic pauses also stop time away.</p></div>
+  <select id="prompt-mode" aria-label="Pause for decisions">${PROMPT_MODES.map(id=>`<option value="${id}" ${state.promptMode===id?'selected':''}>${modes[id]}</option>`).join('')}</select></div>`;
+}
+function checkPrompt(){
+ if(modal.open||outdatedTab||loadProblem)return;
+ const e=promptDecision(state);
+ if(e)showDecision(e);
+}
+
+
 function nextMajor(){
  if(modal.open||!majorQueue.length)return;
  const e=majorQueue.shift();
@@ -1757,14 +2274,7 @@ function nextMajor(){
   openModal('The rules just changed.',`<div class="event-kicker">HALVING ${state.halvings} · BLOCK ${G.number(state.halvings*210000,0)}</div><div class="modal-stat">${G.number(e.reward*2/1e8,8)} → ${G.number(e.reward/1e8,8)} BTC</div><p>Your machines keep the same hashrate.<br>Each new block now pays half the subsidy.</p><p><strong>Try switching to Eco undervolt or retiring unprofitable rigs in Fleet.</strong></p>`,`<button type="button" class="primary-button" data-close>Keep mining ${icon('arrow')}</button>`,'halving-event');
   sound('halving');
  }
- if(e.type==='dilemma'){
-  const d=e.dilemma;
-  if((state.dilemmas||[]).includes(d.id)){setTimeout(nextMajor,0);return;}
-  const canAfford=state.sats>=d.cost&&state.debt===0;
-  const retail=dilemmaRetail(d);
-  const riskNote=d.delayChance?`<p><strong>Delivery risk:</strong> ${Math.round(d.delayChance*100)}% chance of a ${G.duration(d.delaySeconds||35)} fab delay; otherwise ships immediately.</p>`:'';
-  openModal(d.title,`<div class="event-kicker">${d.kicker}</div><p>${d.text}</p>${riskNote}<p><strong>Offer:</strong> ${G.btcAmount(d.cost)}${G.usdNow(state)?` (≈ ${G.usdAmount(d.cost/1e8*G.usdNow(state))})`:''}${retail>d.cost?` vs. ${G.btcAmount(retail)} shop`:''} · <strong>Your wallet:</strong> ${G.btcAmount(state.sats)}${state.debt>0?' (power bill due)':''}.</p>`,`<button type="button" class="primary-button" data-dilemma-accept="${d.id}" ${canAfford?'':'disabled'}>${d.acceptLabel}</button><button type="button" class="secondary-button" data-dilemma-decline="${d.id}">${d.declineLabel}</button>`);
- }
+
 }
 function processEvents(events,manual=false){
  let found=0,earned=0;
@@ -1777,7 +2287,14 @@ function processEvents(events,manual=false){
   else if(e.type==='difficulty'){addLog(`Difficulty ${G.signedNumber(e.percent,1)}%.`);if(e.percent<=-10)toast('Difficulty plunged!',`${G.signedNumber(e.percent,1)}% — margins just surged. Try Turbo!`,'network');}
   else if(e.type==='era'){toast(ERAS[e.index].name,ERAS[e.index].title,'cpu');addLog(`Entered ${Math.floor(ERAS[e.index].year)}: ${ERAS[e.index].name}.`);shopSignature='';}
   else if(e.type==='fee_spike'){toast(e.spike.label,e.spike.desc,'coin');addLog(`${e.spike.label}: +${Math.round(e.spike.bonus*100)}% block revenue.`);}
-  else if(e.type==='dilemma'){if(!seenDilemmas.has(e.dilemma.id)&&!(state.dilemmas||[]).includes(e.dilemma.id)){seenDilemmas.add(e.dilemma.id);majorQueue.push(e);}}
+  else if(e.type==='settled'){
+   shopSignature='';
+   if(e.status){
+    const message=e.status==='paid'?'Target met · +'+G.btcAmount(e.payment):'Target missed · no payment';
+    addLog(BY_ID[e.id].title+' · '+message);
+    toast(message,BY_ID[e.id].title,'activity');
+   }
+  }
   else if(e.type==='campaign'){majorQueue.unshift(e);addLog(e.result==='won'?'HASHRATE HERO · Campaign won.':'Campaign complete · Target missed.');}
   else if(e.type==='halving'){majorQueue.push(e);addLog(`Halving: subsidy now ${G.number(e.reward/1e8,8)} BTC.`);}
  }
@@ -2094,6 +2611,7 @@ function renderMarket(){
 }
 
 function render(){
+ renderDecisionDesk();
  const m=G.metrics(state),e=G.eraIndex(state),hi=G.halvingInfo(state),spike=G.activeFeeSpike(state),c=G.campaignInfo(state),v=G.valuation(state);
  const locked=state.paused||G.campaignDone(state);
  // Header timeline scrubber
@@ -2216,10 +2734,12 @@ function render(){
 // --- Modals (Records, Era Guide, Goal, Result, Settings, Field Notes, Offline) ---
 function renderRecordsModalBody(){
  const m=G.metrics(state),eIdx=G.eraIndex(state);
- const tabs=`<div class="modal-tabs" role="tablist">${[['achievements',`Achievements (${state.achievements.length}/${ACHIEVEMENTS.length})`],['stats','Statistics'],['log','Activity'],['eras','Mining Eras']].map(([id,lbl])=>`<button type="button" role="tab" data-modal-record="${id}" aria-selected="${recordsTab===id}">${lbl}</button>`).join('')}</div>`;
+ const tabs=`<div class="modal-tabs" role="tablist">${[['achievements',`Achievements (${state.achievements.length}/${ACHIEVEMENTS.length})`],['decisions','Decisions'],['stats','Statistics'],['log','Activity'],['eras','Mining Eras']].map(([id,lbl])=>`<button type="button" role="tab" data-modal-record="${id}" aria-selected="${recordsTab===id}">${lbl}</button>`).join('')}</div>`;
  let body='';
  if(recordsTab==='achievements'){
   body='<div class="achievement-grid">'+ACHIEVEMENTS.map(a=>`<div class="achievement ${state.achievements.includes(a.id)?'unlocked':''}"><span class="badge-icon">${icon(a.icon)}</span><div><strong>${a.name}</strong><small>${a.desc}</small></div></div>`).join('')+'</div>';
+ }else if(recordsTab==='decisions'){
+  body=decisionJournal();
  }else if(recordsTab==='stats'){
   const rows=[['Total mined',G.btcAmount(state.earned)],['Wallet',G.btcAmount(state.sats)],['Exact sats',G.exactSats(state.sats)],['Total hashes',G.compact(state.hashes)],['Raw hashrate',G.hash(m.raw)],['Operating hash',G.hash(m.hashrate)],['Solo blocks',G.number(state.blocks,0)],['Difficulty',G.compact(state.difficulty)+'×'],['Live draw',G.watts(m.watts)],['Firmware',G.tuningMode(state).name],['Power / sec',G.compact(m.cost)+' sats'],['Energy spent',G.btcAmount(state.energySpent)],['Unpaid bill',G.btcAmount(state.debt)],['Halvings',String(state.halvings)],['Sim time',G.duration(state.activeTime)]];
   body='<div class="stats-grid">'+rows.map(([l,v])=>`<div class="stat-tile"><span>${l}</span><strong>${v}</strong></div>`).join('')+'</div>';
@@ -2244,20 +2764,21 @@ function showCampaignResult(){
  const c=G.campaignInfo(state),v=G.valuation(state),legacy=c.result==='legacy',won=c.result==='won';
  const title=legacy?'Your earlier operation is preserved.':won?'You are a Hashrate Hero.':'History caught up with you.';
  const note=legacy?'This run finished under earlier rules. Start a new run for the 50,000 BTC closing-wallet challenge.':won?'You reached 5 September 2026 with at least 50,000 BTC still in your wallet after equipment and electricity costs.':`You finished ${G.number(Math.max(0,CAMPAIGN_TARGET-c.held)/1e8,2)} BTC short. Try reinvesting earlier, tuning firmware across market cycles, and selling outdated rigs.`;
- openModal(title,`<div class="event-kicker">${legacy?'EARLIER RUN':won?'CAMPAIGN WON · 5 SEP 2026':'CAMPAIGN COMPLETE · 5 SEP 2026'}</div><div class="modal-stat">${G.number(c.held/1e8,2)} BTC</div><p><strong>Bitcoin held after unpaid bills</strong> · target: 50,000 BTC</p><p>${note}</p><div class="result-summary"><p>Total Bitcoin mined<br><strong>₿${G.number(c.mined/1e8,2)}</strong></p><p>Wallet value${v.date?' · '+friendlyDate(v.date):''}<br><strong>${v.value===null?'Not priced':G.dollars(v.value)+' USD'}</strong></p></div>`,`<button type="button" class="primary-button" data-reset>Start new run</button><button type="button" class="secondary-button" data-export>Export run</button><button type="button" class="secondary-button" data-close>Inspect operation</button>`,'halving-event campaign-result');
+ openModal(title,`<div class="event-kicker">${legacy?'EARLIER RUN':won?'CAMPAIGN WON · 5 SEP 2026':'CAMPAIGN COMPLETE · 5 SEP 2026'}</div><div class="modal-stat">${G.number(c.held/1e8,2)} BTC</div><p><strong>Bitcoin held after unpaid bills</strong> · target: 50,000 BTC</p><p>${note}</p><p>${decisionSummary()}</p><div class="result-summary"><p>Total Bitcoin mined<br><strong>₿${G.number(c.mined/1e8,2)}</strong></p><p>Wallet value${v.date?' · '+friendlyDate(v.date):''}<br><strong>${v.value===null?'Not priced':G.dollars(v.value)+' USD'}</strong></p></div>`,`<button type="button" class="primary-button" data-reset>Start new run</button><button type="button" class="secondary-button" data-export>Export run</button><button type="button" class="secondary-button" data-close>Inspect operation</button>`,'halving-event campaign-result');
  if(won)sound('block');
 }
 function settings(){
- openModal('Settings & saves',`<p>Progress saves locally every ten seconds. Export a JSON backup to move your run between browsers.</p><div class="setting-row"><div><strong>Save progress</strong><p>${storageOK?'Local browser storage is active.':'Browser storage unavailable — export a backup.'}</p></div><button type="button" class="secondary-button" data-save-now>Save now</button></div><div class="setting-row"><div><strong>Export backup</strong><p>Download a compact JSON snapshot of your run.</p></div><button type="button" class="secondary-button" data-export>Export save</button></div><div class="setting-row"><div><strong>Restore backup</strong><p>Load a previously exported save file.</p></div><button type="button" class="secondary-button" data-import>Import save</button></div><div class="setting-row"><div><strong>Sound effects</strong><p>Synthesized clicks, tuning chimes and block chords.</p></div><button type="button" class="secondary-button" data-toggle-sound>${state.sound?'On':'Off'}</button></div>`,`<button type="button" class="danger-button" data-reset>Start new run</button><button type="button" class="primary-button" data-close>Back to mine</button>`);
+ openModal('Settings & saves',`<p>Progress saves locally every ten seconds. Export a JSON backup to move your run between browsers.</p>${decisionSettings()}<div class="setting-row"><div><strong>Save progress</strong><p>${storageOK?'Local browser storage is active.':'Browser storage unavailable — export a backup.'}</p></div><button type="button" class="secondary-button" data-save-now>Save now</button></div><div class="setting-row"><div><strong>Export backup</strong><p>Download a compact JSON snapshot of your run.</p></div><button type="button" class="secondary-button" data-export>Export save</button></div><div class="setting-row"><div><strong>Restore backup</strong><p>Load a previously exported save file.</p></div><button type="button" class="secondary-button" data-import>Import save</button></div><div class="setting-row"><div><strong>Sound effects</strong><p>Synthesized clicks, tuning chimes and block chords.</p></div><button type="button" class="secondary-button" data-toggle-sound>${state.sound?'On':'Off'}</button></div>`,`<button type="button" class="danger-button" data-reset>Start new run</button><button type="button" class="primary-button" data-close>Back to mine</button>`);
 }
 function showRulesUpdate(){
  openModal('Mining economics have changed.',`<p>Your run is paused. Your wallet and machines are intact, and no time passed while you were away.</p><p>Competition ramps up sooner. Hydro sites and campuses cost less, and resale now accounts for what you spent at each price level.</p><p>Keep playing from here or start a fresh run in Settings to try the new economy from 2009.</p>`,`<button type="button" class="primary-button" data-accept-rules>Resume run</button><button type="button" class="secondary-button" data-export>Export save</button><button type="button" class="secondary-button" data-close>Keep paused</button>`);
 }
 function notes(){
- openModal('The real thing. The game.',`<p><strong>Hashrate Hero</strong> is a historically grounded Bitcoin mining management game. It does not mine real cryptocurrency.</p><h3>Will a new miner pay for itself?</h3><p>Check the estimated payback on its card. It includes power, difficulty changes and halvings at today’s BTC price and settings. Early estimates run until free power ends in 2011. After that, they run until the finish. Solo luck and market moves can change the result.</p><h3>Firmware tuning (unlocks 2011)</h3><p>Real miners tune firmware for market conditions. <strong>Eco</strong> undervolts rigs (−20% hashrate, −35% power) to survive bear markets and halvings; <strong>Turbo</strong> overclocks (+25% hashrate, +45% power) to maximize output during bull runs, fee spikes, and difficulty drops.</p><h3>Solo vs. Pool mining (unlocks late 2010)</h3><p>Switch between <strong>Solo</strong> (0% fee, random whole-block payouts) and <strong>Pool</strong> (2% fee, smooth continuous sats/s) to stabilize cash flow against power bills.</p><h3>Historical prices, halvings &amp; fees</h3><p>Wallet valuation, electricity bills, and post-unlock shop prices use <strong>Coin Metrics daily USD closing prices</strong> (18 Jul 2010 – 4 Sep 2026). Subsidies halve on exact Bitcoin halving dates; historic congestion windows (2017 bull run +30%, 2023 Ordinals +25%, 2024 Halving &amp; Runes +45%) boost block revenue. Difficulty includes the mid-2021 ~44% China migration drop.</p><h3>Hardware pricing &amp; resale</h3><p>Hardware, sites and power contracts keep their unlock-day USD anchor so BTC prices float inversely with BTC/USD. Resale pays 60% of today’s price, capped at 60% of your purchase basis. Two historical offers appear as fixed-BTC quotes.</p><p><a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener noreferrer">Data by Coin Metrics</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> · <a href="https://developer.bitcoin.org/devguide/mining.html" target="_blank" rel="noopener noreferrer">Bitcoin Mining Guide</a></p>`,`<button type="button" class="primary-button" data-close>Back to mine</button>`);
+ openModal('The real thing. The game.',`<p><strong>Hashrate Hero</strong> is a historically grounded Bitcoin mining management game. It does not mine real cryptocurrency.</p><h3>How do decisions work?</h3><p>Historical events inspire fictional offers. Review them in the wallet bar. Closing an offer gives you time to earn more before it expires. Passing skips it for good. Costs come out of the wallet immediately. Contracts count gross mining income over game seconds. Successful payments clear bills first. Check the journal for progress and earlier choices. Change automatic pauses in Settings.</p><h3>Will a new miner pay for itself?</h3><p>Check the estimated payback on its card. It includes power, difficulty changes and halvings at today’s BTC price and settings. Early estimates run until free power ends in 2011. After that, they run until the finish. Solo luck and market moves can change the result.</p><h3>Firmware tuning (unlocks 2011)</h3><p>Real miners tune firmware for market conditions. <strong>Eco</strong> undervolts rigs (−20% hashrate, −35% power) to survive bear markets and halvings; <strong>Turbo</strong> overclocks (+25% hashrate, +45% power) to maximize output during bull runs, fee spikes, and difficulty drops.</p><h3>Solo vs. Pool mining (unlocks late 2010)</h3><p>Switch between <strong>Solo</strong> (0% fee, random whole-block payouts) and <strong>Pool</strong> (2% fee, smooth continuous sats/s) to stabilize cash flow against power bills.</p><h3>Historical prices, halvings &amp; fees</h3><p>Wallet valuation, electricity bills, and post-unlock shop prices use <strong>Coin Metrics daily USD closing prices</strong> (18 Jul 2010 – 4 Sep 2026). Subsidies halve on exact Bitcoin halving dates; historic congestion windows (2017 bull run +30%, 2023 Ordinals +25%, 2024 Halving &amp; Runes +45%) boost block revenue. Difficulty includes the mid-2021 ~44% China migration drop.</p><h3>Hardware pricing &amp; resale</h3><p>Hardware, sites and power contracts keep their unlock-day USD anchor so BTC prices float inversely with BTC/USD. Resale pays 60% of today’s price, capped at 60% of your purchase basis. Two historical offers appear as fixed-BTC quotes.</p><p><a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener noreferrer">Data by Coin Metrics</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> · <a href="https://developer.bitcoin.org/devguide/mining.html" target="_blank" rel="noopener noreferrer">Bitcoin Mining Guide</a></p>`,`<button type="button" class="primary-button" data-close>Back to mine</button>`);
 }
 function exportFile(raw=G.serialize(state),filename='hashrate-hero-save.json'){const blob=new Blob([raw],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function showOffline(result){
+ if(promptDecision(state)){checkPrompt();return;}
  if(!result||result.seconds<15)return;
  const awaySummary=result.blocks>0?`Your operation found <strong>${G.number(result.blocks,0)} ${result.blocks===1?'block':'blocks'}</strong> during ${G.duration(result.seconds)} away.`:result.pooled&&result.earned>0?`Your pool miners earned steady payouts during <strong>${G.duration(result.seconds)}</strong> away.`:result.earned>0?`Your operation earned <strong>${G.btcAmount(result.earned)}</strong> during ${G.duration(result.seconds)} away.`:`No blocks were found during <strong>${G.duration(result.seconds)}</strong> away.`;
  openModal('The fans kept turning.',`<div class="event-kicker">WELCOME BACK</div><div class="modal-stat">+${G.btcAmount(result.earned)}</div><p>${awaySummary} Electricity cost ${G.btcAmount(result.cost)}.</p><p>Calendar, difficulty and halvings advanced while you were away.</p>`,`<button type="button" class="primary-button" data-close>Back to work</button>`);
@@ -2288,6 +2809,16 @@ $('pause').addEventListener('click',()=>{
  toast(state.paused?'Paused':'Resumed',state.paused?'Mining, calendar and offline time are paused.':'Miners are running again.','clock',true);
 });
 
+$('decision-now').addEventListener('click',()=>{
+ const e=currentDecision(state);
+ if(e)showDecision(e);else showRecords('decisions');
+});
+$('decision-journal').addEventListener('click',()=>showRecords('decisions'));
+modal.addEventListener('change',event=>{
+ if(event.target.id!=='prompt-mode'||!PROMPT_MODES.includes(event.target.value))return;
+ state.promptMode=event.target.value;
+ save();
+});
 let pendingImport=null;
 document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
@@ -2317,23 +2848,8 @@ document.addEventListener('click',event=>{
   }
   return;
  }
- if(b.dataset.dilemmaAccept){
-  const res=G.resolveDilemma(state,b.dataset.dilemmaAccept,true);
-  if(res.ok){
-   sound('buy');
-   if(res.delayed){
-    addLog(`Pre-order delayed: ${res.count}× ${res.hardware.name} arriving in ${G.duration(res.delaySeconds)}.`);
-    toast('Pre-order delayed!',`Fab backlog — ${res.count}× ${res.hardware.name} arriving in ${G.duration(res.delaySeconds)}.`,'clock');
-   }else{
-    spawnBurst('#7bd897',22,1);
-    addLog(`Acquired ${res.count}× ${res.hardware.name} via deal.${res.storedOff?' Stored off until capacity fits.':''}`);
-    toast('Deal completed',`${res.count}× ${res.hardware.name} added to your fleet.`,'box');
-   }
-   modal.close();changed();
-  }else toast('Could not complete deal',res.reason,'box');
-  return;
- }
- if(b.dataset.dilemmaDecline){G.resolveDilemma(state,b.dataset.dilemmaDecline,false);addLog('Passed on hardware offer.');modal.close();changed();return;}
+ if(b.dataset.review){showDecision(currentDecision(state));return;}
+ if(b.dataset.decision){takeDecision(b);return;}
  if(b.dataset.shop){switchShop(b.dataset.shop);return;}
  if(b.dataset.buy){if(G.buy(state,b.dataset.buy)){sound('buy');spawnBurst('#f5a63a',10,.7);addLog('Installed '+HARDWARE.find(h=>h.id===b.dataset.buy).name+'.');changed();}return;}
  if(b.dataset.facility!==undefined){if(G.buyFacility(state,+b.dataset.facility)){sound('buy');spawnBurst('#7bd897',18,.95);addLog('Expanded to '+FACILITIES[state.facility].name+'.');toast('Site expanded',G.watts(FACILITIES[state.facility].capacity)+' power capacity','network');changed();}return;}
@@ -2350,9 +2866,9 @@ document.addEventListener('click',event=>{
  if(b.hasAttribute('data-export')){exportFile();return;}
  if(b.hasAttribute('data-import')){$('import-input').click();return;}
  if(b.hasAttribute('data-reset')){reset();return;}
- if(b.hasAttribute('data-confirm-reset')){state=G.initial();loadProblem=false;outdatedTab=false;majorQueue=[];seenDilemmas.clear();currentEra=-1;currentStage=-1;lastSparkDate='';lastMomentDate='';shopSignature='';setSpeed(1);modal.close();changed();gameTime=performance.now();return;}
+ if(b.hasAttribute('data-confirm-reset')){state=G.initial();loadProblem=false;outdatedTab=false;majorQueue=[];currentEra=-1;currentStage=-1;lastSparkDate='';lastMomentDate='';shopSignature='';setSpeed(1);modal.close();changed();gameTime=performance.now();return;}
  if(b.hasAttribute('data-toggle-sound')){state.sound=!state.sound;sound('buy');save();settings();render();return;}
- if(b.hasAttribute('data-confirm-import')&&pendingImport){state=pendingImport;pendingImport=null;state.savedAt=Date.now();loadProblem=false;outdatedTab=false;majorQueue=[];seenDilemmas.clear();currentEra=-1;currentStage=-1;lastSparkDate='';lastMomentDate='';modal.close();changed();toast('Run restored','Your miners are right where you left them.','check',true);if(G.campaignDone(state))showCampaignResult();else if(state.rulesUpdated)showRulesUpdate();return;}
+ if(b.hasAttribute('data-confirm-import')&&pendingImport){state=pendingImport;pendingImport=null;state.savedAt=Date.now();loadProblem=false;outdatedTab=false;majorQueue=[];currentEra=-1;currentStage=-1;lastSparkDate='';lastMomentDate='';modal.close();changed();toast('Run restored','Your miners are right where you left them.','check',true);if(G.campaignDone(state))showCampaignResult();else if(state.rulesUpdated)showRulesUpdate();return;}
  if(b.hasAttribute('data-reload')){location.reload();return;}
  if(b.hasAttribute('data-raw-export')){try{exportFile(localStorage.getItem(SAVE_KEY)||'','hashrate-hero-recovery.json');}catch{}return;}
 });
@@ -2384,7 +2900,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 
-modal.addEventListener('close',()=>{pendingImport=null;gameTime=performance.now();setTimeout(nextMajor,150);});
+modal.addEventListener('close',()=>{if(modal.classList.contains('decision-dialog'))deferDecision();pendingImport=null;gameTime=performance.now();setTimeout(nextMajor,150);});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
 window.addEventListener('storage',e=>{if(e.key===SAVE_KEY&&e.newValue){outdatedTab=true;state.paused=true;openModal('This run is open elsewhere.',`<p>Another tab updated your save. This tab paused to keep your progress consistent.</p>`,`<button type="button" class="primary-button" data-reload>Load latest save</button>`);}});
 window.addEventListener('pagehide',()=>{if(!loadProblem)save();});
@@ -2393,7 +2909,7 @@ document.addEventListener('visibilitychange',()=>{
  else{
   if(hiddenAt&&!outdatedTab&&!loadProblem&&!modal.open){
    const wasDone=G.campaignDone(state);
-   const result=G.offline(state,(Date.now()-hiddenAt)/1000);
+   const result=G.offline(state,(Date.now()-hiddenAt)/1000,true);
    if(G.campaignDone(state)&&(!wasDone||!state.resultSeen))showCampaignResult();
    else if(!G.campaignDone(state))showOffline(result);
    save();
@@ -2406,7 +2922,8 @@ function loop(now){
  const rawDt=Math.max(0,(now-gameTime)/1000);
  gameTime=now;
  if(!document.hidden&&!outdatedTab&&!modal.open&&!loadProblem){
-  processEvents(G.tick(state,Math.min(rawDt*speed,4)));
+  processEvents(G.tick(state,Math.min(rawDt*speed,4),true));
+  checkPrompt();
   storageDirty=true;
  }
  stepFx(Math.min(rawDt,.05),G.metrics(state));
@@ -2420,7 +2937,7 @@ if(loadProblem){
  $('save-status').textContent='Save error';$('save-status').classList.add('error');
  openModal('Stored save needs attention.',`<p>The saved data could not be read and has been left untouched.</p>`,`<button type="button" class="secondary-button" data-raw-export>Download raw save</button><button type="button" class="secondary-button" data-import>Import backup</button><button type="button" class="danger-button" data-confirm-reset>Start new run</button>`);
 }else if(loaded){
- const result=G.offline(state,(Date.now()-state.savedAt)/1000);
+ const result=G.offline(state,(Date.now()-state.savedAt)/1000,true);
  if(G.campaignDone(state)){if(!state.resultSeen)showCampaignResult();}
  else if(state.rulesUpdated)showRulesUpdate();
  else showOffline(result);

@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- Hashrate Hero v1.1 -->
+<!-- Hashrate Hero v1.2 -->
 <html lang="en">
 <head>
-<meta name="game-version" content="1.1">
+<meta name="game-version" content="1.2">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f14">
 <meta name="description" content="Build a Bitcoin mining operation from a 2009 laptop to an exahash campus through real Bitcoin price and halving history.">
@@ -357,6 +357,12 @@ svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;strok
  padding:0;
  transition:transform .16s cubic-bezier(.22,1,.36,1),filter .3s ease;
  user-select:none;
+}
+/* Older embedded browsers need an explicit square and spacing. */
+@supports not (aspect-ratio:1/1){
+ .mining-device{width:clamp(254px,36.9vh,335px)}
+ .hud-goal-pct,.wordmark-text,.game-version{margin-left:5px}
+ .card-icon{margin-right:8px}
 }
 .mining-device:hover{transform:translateY(-4px) scale(1.015);filter:brightness(1.07)}
 .mining-device:active,.mining-device.hit{transform:translateY(2px) scale(.965)}
@@ -896,7 +902,7 @@ dialog::backdrop{background:rgba(4,8,14,.78);backdrop-filter:blur(6px)}
   <div class="thin-progress" id="goal-meter" role="progressbar" aria-label="Bitcoin held toward 50,000 BTC target" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0"><i id="goal-fill"></i></div>
  </button>
  <div class="hud-cell hud-net" id="hud-net-cell">
-  <span class="hud-label">NET FLOW</span>
+  <span class="hud-label" id="net-label">NET BTC/S</span>
   <strong id="live-net">+0/s</strong>
   <small id="live-power">Free power</small>
  </div>
@@ -1010,7 +1016,7 @@ const D=(()=>{// The catalogue is data, not UI code. Hashrates and watts are rep
 // price, so its BTC cost floats with the daily BTC/USD price (see engine.js).
 // Event offers (DILEMMAS) are fixed BTC quotes and do not float.
 // Bump this one value for a new release; the header and standalone export read it.
-const GAME_VERSION = '1.1';
+const GAME_VERSION = '1.2';
 // How strongly shop prices follow the BTC/USD price after an item unlocks.
 // 1 = fixed USD price (BTC cost moves 1:1 against BTC), 0 = fixed BTC price.
 const PRICE_FLOAT = 1;
@@ -1020,7 +1026,8 @@ const YEAR_MS = 365.2425 * 86400000;
 const HASH_ACCEL = 900;
 // Keep the original storage key so the rename preserves existing runs.
 const SAVE_KEY = 'proof-of-work.save.v1';
-const CAMPAIGN_ID = 'hashrate-hero-treasury-2026-09-05';
+const CAMPAIGN_ID = 'hashrate-hero-treasury-v2-2026-09-05';
+const V1_TREASURY_ID = 'hashrate-hero-treasury-2026-09-05';
 const PREVIOUS_CAMPAIGN_ID = 'hashrate-hero-2026-09-05';
 const CAMPAIGN_END = Date.UTC(2026,8,5);
 const CAMPAIGN_TARGET = 50000 * 1e8;
@@ -1061,30 +1068,42 @@ const HARDWARE = [
  {id:'s19', name:'Modern ASIC', year:2020, hash:95e12, watts:3250, cost:5e9, stage:5, desc:'Representative 2020-era hardware.'},
  {id:'modern_rack', name:'Modern ASIC rack', year:2020, hash:950e12, watts:32500, cost:25e9, stage:6, desc:'Ten modern miners in one deployment.'},
  {id:'container', name:'Shipping container mine', year:2021, hash:20e15, watts:650000, cost:100e9, stage:7, desc:'A complete operation, ready to relocate.'},
- {id:'hydro_mine', name:'Hydro mining facility', year:2022, hash:100e15, watts:2e6, cost:150e9, stage:8, desc:'High-density mining beside steady power.'},
- {id:'campus', name:'Mega mining campus', year:2025, hash:1e18, watts:20e6, cost:300e9, stage:9, desc:'An exahash-scale operation. You have come a long way.'},
+ {id:'hydro_mine', name:'Hydro mining facility', year:2022, hash:100e15, watts:2e6, cost:750e8, stage:8, desc:'High-density mining beside steady power.'},
+ {id:'campus', name:'Mega mining campus', year:2025, hash:1e18, watts:20e6, cost:550e8, stage:9, desc:'An exahash-scale operation. You have come a long way.'},
 ];
 const FACILITIES = [
  {id:'desk', name:'Home circuit', capacity:600, cost:0, year:2009, desc:'The corner of a room. It is enough for now.'},
  {id:'garage', name:'Garage workshop', capacity:12000, cost:20e9, year:2011, desc:'Dedicated circuits and room for GPU rigs.'},
  {id:'room', name:'Mining room', capacity:160000, cost:50e9, year:2015, desc:'Industrial ventilation and three-phase power.'},
  {id:'transformer', name:'Dedicated transformer', capacity:2e6, cost:80e9, year:2020, desc:'Make space for container-scale deployments.'},
- {id:'substation', name:'Utility substation', capacity:30e6, cost:150e9, year:2022, desc:'A direct connection for your next facility.'},
- {id:'multisite', name:'Multi-site operation', capacity:300e6, cost:300e9, year:2025, desc:'Utility partnerships across several locations.'},
+ {id:'substation', name:'Utility substation', capacity:30e6, cost:700e8, year:2022, desc:'A direct connection for your next facility.'},
+ {id:'multisite', name:'Multi-site operation', capacity:300e6, cost:900e8, year:2025, desc:'Utility partnerships across several locations.'},
 ];
 const ENERGY = [
  {id:'grid', name:'Grid supply', rate:.16, uptime:1, cost:0, year:2011, desc:'Dependable power. A conventional tariff.'},
- {id:'solar', name:'Solar + storage', rate:.055, uptime:.97, cost:60e9, year:2022, desc:'Lower tariff; 97% modelled uptime with storage.'},
- {id:'wind', name:'Wind partnership', rate:.04, uptime:.95, cost:80e9, year:2022, desc:'Low-cost power; 95% modelled uptime.'},
- {id:'gas', name:'Flared gas recovery', rate:.025, uptime:.9, cost:90e9, year:2022, desc:'Remote power with a maintenance trade-off: 90% uptime.'},
- {id:'hydro', name:'Hydro partnership', rate:.035, uptime:1, cost:100e9, year:2022, desc:'Steady generation at a lower negotiated tariff.'},
+ {id:'solar', name:'Solar + storage', rate:.055, uptime:.97, cost:120e8, year:2022, desc:'Lower tariff; 97% modelled uptime with storage.'},
+ {id:'wind', name:'Wind partnership', rate:.04, uptime:.95, cost:180e8, year:2022, desc:'Low-cost power; 95% modelled uptime.'},
+ {id:'gas', name:'Flared gas recovery', rate:.025, uptime:.9, cost:240e8, year:2022, desc:'Remote power with a maintenance trade-off: 90% uptime.'},
+ {id:'hydro', name:'Hydro partnership', rate:.035, uptime:1, cost:300e8, year:2022, desc:'Steady generation at a lower negotiated tariff.'},
 ];
 const UPGRADES = [
  {id:'cooling', name:'Efficient cooling', year:2015, cost:20e9, desc:'Reduce facility power overhead from 15% to 5%.'},
- {id:'balancing', name:'Grid balancing', year:2025, cost:70e9, desc:'Earn a 20% tariff rebate; scheduled curtailment reduces uptime by 3%.'},
+ {id:'balancing', name:'Grid balancing', year:2025, cost:80e8, desc:'Cut the tariff by 20% in exchange for 0.3% less uptime.'},
 ];
-// Includes the mid-2021 Great Hashrate Migration dip (~44% drop after China's mining ban).
-const DIFFICULTY_CURVE = [[2009,1],[2010,6],[2011,35],[2012,600],[2013,3500],[2014,90000],[2015,4e5],[2016,3e6],[2018,4e7],[2020,2e8],[2021,1e9],[2021.35,1.4e9],[2021.55,7.8e8],[2021.85,1.8e9],[2022,8e9],[2024,7e10],[2025,2e11],[2028,1e12]];
+// Keep the quick first block. Let competitors join six campaign seconds
+// later, then retarget on the 30-second clock, including the 2021 dip.
+// These are game values. Block subsidies, equipment speed and the price
+// history stay independent of the player's strategy and wallet balance.
+const FIRST_RETARGET = 6;
+const RETARGET_INTERVAL = 30;
+const DIFFICULTY_CURVE = [
+ [2009,1], [2009+FIRST_RETARGET/YEAR_SECONDS,10], [2010,21], [2010.45,29],
+ [2011,410], [2011.45,1460], [2012,3250], [2012.8,6200],
+ [2013,30000], [2013.5,110000], [2014,280000], [2015,8e5], [2016,3.2e6],
+ [2018,4.8e7], [2020,1.9e8], [2021,1e9],
+ [2021.27,1.4e9], [2021.55,7.8e8], [2021.82,3e9],
+ [2022,7e9], [2024,1.9e10], [2025,2.5e10], [2028,5e10],
+];
 const HALVINGS = [Date.UTC(2012,10,28),Date.UTC(2016,6,9),Date.UTC(2020,4,11),Date.UTC(2024,3,20),...Array.from({length:126},(_,i)=>Date.UTC(2028+i*4,3,20))];
 const FEE_SPIKES = [
  {id:'bull_2017', start:2017.85, end:2018.12, bonus:0.30, label:'2017 Bull Run Fees', desc:'Mempool congestion boosts block revenue by +30%.'},
@@ -1162,20 +1181,21 @@ const HISTORY_MOMENTS = [
  {year:2025.05, date:'20 JAN 2025', text:'Exahash campuses and grid-responsive power define the final stretch to 2026.'},
 ];
 
-return {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS};})();
-const G=(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;const {PRICE_HISTORY}=P;
+return {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS};})();
+const G=(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;const {PRICE_HISTORY}=P;
 const number = (n,d=1)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(n);
 function signedNumber(n,d=1){const text=number(Math.abs(n),d);if(!n||text==='0')return text;return (n>0?'+':'-')+text;}
 function compact(n) { const a=Math.abs(n); for(const [v,u] of [[1e15,'Q'],[1e12,'T'],[1e9,'bn'],[1e6,'M'],[1e3,'K']]) if(a>=v)return number(n/v,a/v<10?2:1)+u; return number(n,0); }
 function hash(n){const units=['H/s','KH/s','MH/s','GH/s','TH/s','PH/s','EH/s'];let i=0;while(n>=1000&&i<6){n/=1000;i++;}return number(n,n<10?2:1)+' '+units[i];}
 function watts(n){return n>=1e6?number(n/1e6,2)+' MW':n>=1000?number(n/1000,2)+' kW':number(n,0)+' W';}
 function duration(n){n=Math.max(0,Math.ceil(n));return n>=3600?`${Math.floor(n/3600)}h ${Math.floor(n%3600/60)}m`:`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;}
-function initial(seed=Date.now()){return {version:1,campaign:{id:CAMPAIGN_ID,result:null},elapsed:0,activeTime:0,sats:0,earned:0,hashes:0,clicks:0,blocks:0,halvings:0,jackpots:0,bonusEarned:0,energySpent:0,debt:0,difficulty:1,nextAdjustment:30,lastAdjustment:0,owned:{laptop:1},disabled:{},buyFactor:{},facility:0,energy:'grid',energyOwned:['grid'],upgrades:[],achievements:[],rng:seed>>>0||1701,paused:false,mining:true,pool:false,tuning:'stock',dilemmas:[],pendingDeliveries:[],sound:false,rulesUpdated:false,savedAt:Date.now(),log:[]};}
+function initial(seed=Date.now()){return {version:1,campaign:{id:CAMPAIGN_ID,result:null},elapsed:0,activeTime:0,sats:0,earned:0,hashes:0,clicks:0,blocks:0,halvings:0,jackpots:0,bonusEarned:0,energySpent:0,debt:0,difficulty:1,nextAdjustment:FIRST_RETARGET,lastAdjustment:0,owned:{laptop:1},disabled:{},buyFactor:{},facility:0,energy:'grid',energyOwned:['grid'],upgrades:[],achievements:[],rng:seed>>>0||1701,paused:false,mining:true,pool:false,tuning:'stock',dilemmas:[],pendingDeliveries:[],sound:false,rulesUpdated:false,savedAt:Date.now(),log:[]};}
 function random(s){let x=(s.rng>>>0)||1701;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0||1701;return (s.rng+.5)/4294967296;}
 function year(s){return 2009+s.elapsed/YEAR_SECONDS;}
 function date(s){return START+s.elapsed/YEAR_SECONDS*YEAR_MS;}
 // Every index is one UTC calendar day. No interpolation or invented prices.
 const DAY_MS = 86400000;
+const FREE_POWER_END=(2011-2009)*YEAR_SECONDS;
 const FIRST_PRICE_DAY = Date.parse(PRICE_HISTORY.start+'T00:00:00Z');
 const END_SECONDS = (CAMPAIGN_END-START)/YEAR_MS*YEAR_SECONDS;
 const usdFormatter = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1235,7 +1255,7 @@ function priceWindow(s,days=365,maxPoints=84){
  const step=Math.max(1,Math.ceil(span/maxPoints));
  const values=[];
  for(let i=start;i<=end;i+=step)values.push(PRICE_HISTORY.values[i]);
- if(values.at(-1)!==PRICE_HISTORY.values[end])values.push(PRICE_HISTORY.values[end]);
+ if(values[values.length-1]!==PRICE_HISTORY.values[end])values.push(PRICE_HISTORY.values[end]);
  const current=PRICE_HISTORY.values[end];
  const prev30=end>=30?PRICE_HISTORY.values[end-30]:PRICE_HISTORY.values[start];
  const change30d=end>start&&prev30>0?(current/prev30-1)*100:null;
@@ -1259,7 +1279,13 @@ function finishCampaign(s){
  return [{type:'campaign',result:s.campaign.result,held:campaignInfo(s).held}];
 }
 function eraIndex(s){let i=0;for(let j=0;j<ERAS.length;j++)if(year(s)>=ERAS[j].year)i=j;return i;}
-function curve(points,y){if(y<=points[0][0])return points[0][1];for(let i=1;i<points.length;i++)if(y<=points[i][0]){const [a,b]=points[i-1],[c,d]=points[i];return b*(d/b)**((y-a)/(c-a));}return points.at(-1)[1];}
+function curve(points,y){if(y<=points[0][0])return points[0][1];for(let i=1;i<points.length;i++)if(y<=points[i][0]){const [a,b]=points[i-1],[c,d]=points[i];return b*(d/b)**((y-a)/(c-a));}return points[points.length-1][1];}
+function nextRetarget(elapsed){
+ return elapsed<FIRST_RETARGET?FIRST_RETARGET:(Math.floor(elapsed/RETARGET_INTERVAL)+1)*RETARGET_INTERVAL;
+}
+function difficultyAt(elapsed){
+ return curve(DIFFICULTY_CURVE,2009+elapsed/YEAR_SECONDS);
+}
 function reward(s){return Math.floor(5e9/2**s.halvings);}
 function activeFeeSpike(s){const y=year(s);return FEE_SPIKES.find(f=>y>=f.start&&y<=f.end)||null;}
 function blockPayout(s){const spike=activeFeeSpike(s);return Math.floor(reward(s)*(spike?1+spike.bonus:1));}
@@ -1268,11 +1294,11 @@ function setPool(s,enabled){if(campaignDone(s)||s.paused)return false;if(enabled
 function tuningUnlocked(s){return year(s)>=TUNING_UNLOCK_YEAR;}
 function tuningMode(s){if(!tuningUnlocked(s))return TUNING[1];return TUNING.find(t=>t.id===s.tuning)||TUNING[1];}
 function setTuning(s,id){if(campaignDone(s)||s.paused||!tuningUnlocked(s))return false;if(!TUNING.some(t=>t.id===id))return false;s.tuning=id;return true;}
-function halvingInfo(s){const t=date(s),i=HALVINGS.findIndex(d=>d>t);const idx=i<0?HALVINGS.length:i;const next=i<0?HALVINGS.at(-1)+YEAR_MS*4*(idx-HALVINGS.length+1):HALVINGS[i];const prev=idx===0?START:HALVINGS[Math.min(idx-1,HALVINGS.length-1)];return {seconds:Math.max(0,(next-t)/YEAR_MS*YEAR_SECONDS),progress:Math.min(1,Math.max(0,(t-prev)/(next-prev))),height:Math.floor((idx+(t-prev)/(next-prev))*210000),nextHeight:(idx+1)*210000,projected:idx>=4};}
+function halvingInfo(s){const t=date(s),i=HALVINGS.findIndex(d=>d>t);const idx=i<0?HALVINGS.length:i;const next=i<0?HALVINGS[HALVINGS.length-1]+YEAR_MS*4*(idx-HALVINGS.length+1):HALVINGS[i];const prev=idx===0?START:HALVINGS[Math.min(idx-1,HALVINGS.length-1)];return {seconds:Math.max(0,(next-t)/YEAR_MS*YEAR_SECONDS),progress:Math.min(1,Math.max(0,(t-prev)/(next-prev))),height:Math.floor((idx+(t-prev)/(next-prev))*210000),nextHeight:(idx+1)*210000,projected:idx>=4};}
 function metrics(s){
  let raw=0,power=0,stage=0,units=0;for(const h of HARDWARE){const n=(s.owned[h.id]||0)-(s.disabled[h.id]||0);raw+=n*h.hash;power+=n*h.watts;units+=n;if(n>0)stage=Math.max(stage,h.stage);}
- const supply=ENERGY.find(e=>e.id===s.energy)||ENERGY[0];const overhead=year(s)<2011?1:s.upgrades.includes('cooling')?1.05:1.15;
- const uptime=supply.uptime*(s.upgrades.includes('balancing')?.97:1);const rate=supply.rate*(s.upgrades.includes('balancing')?.8:1);
+ const supply=ENERGY.find(e=>e.id===s.energy)||ENERGY[0];const overhead=s.elapsed<FREE_POWER_END?1:s.upgrades.includes('cooling')?1.05:1.15;
+ const uptime=supply.uptime*(s.upgrades.includes('balancing')?.997:1);const rate=supply.rate*(s.upgrades.includes('balancing')?.8:1);
  const tune=tuningMode(s);
  const running=s.mining!==false&&!s.paused&&!campaignDone(s);
  const usage=running?power*overhead*uptime*tune.powerMult:0;
@@ -1280,7 +1306,7 @@ function metrics(s){
  // Power follows the campaign clock, using the same daily BTC/USD observation
  // as the wallet. Home covers the experimental setup before the 2011 GPU era.
  const hoursPerSecond=YEAR_MS/3600000/YEAR_SECONDS;
- const cost=year(s)<2011||!usd?0:usage/1000*rate*hoursPerSecond*1e8/usd;
+ const cost=s.elapsed<FREE_POWER_END||!usd?0:usage/1000*rate*hoursPerSecond*1e8/usd;
  const hashrate=running?raw*uptime*tune.hashMult:0;
  const blocksPerSecond=hashrate*HASH_ACCEL/(4294967296*s.difficulty);
  const pooled=Boolean(s.pool&&poolUnlocked(s));
@@ -1293,16 +1319,52 @@ function hardwareEconomics(s,h){
  return metrics(running);
 }
 function paybackSeconds(s,h){const net=hardwareEconomics(s,h).net;if(!(net>0))return null;const seconds=price(s,h)/net;return Number.isFinite(seconds)?seconds:null;}
+// Shop estimate in campaign seconds. Hold today's electricity bill and
+// firmware fixed, account for retargets, halvings and the end of any live
+// fee spike. Do not look up future BTC prices or assume future fee bonuses.
+// Before billing starts, show only payback within the free-power window.
+function projectedPayback(s,h,m=hardwareEconomics(s,h)){
+ if(m.net<=0)return null;
+ const end=s.elapsed<FREE_POWER_END?FREE_POWER_END:END_SECONDS;
+ const spike=activeFeeSpike(s);
+ const feeEnd=spike?(spike.end-2009)*YEAR_SECONDS:Infinity;
+ const baseRate=m.gross*s.difficulty/blockPayout(s);
+ let left=price(s,h),difficulty=s.difficulty,retarget=nextRetarget(s.elapsed);
+ let subsidy=reward(s),halving=s.halvings;
+ for(let t=s.elapsed;t<end;){
+  const cut=halving<HALVINGS.length?(HALVINGS[halving]-START)/YEAR_MS*YEAR_SECONDS:Infinity;
+  const until=Math.min(retarget,Math.max(cut,t),t<feeEnd?feeEnd:Infinity,end);
+  const payout=spike&&t<feeEnd?Math.floor(subsidy*(1+spike.bonus)):subsidy;
+  const net=baseRate*payout/difficulty-m.cost;
+  if(net>0&&left<=net*(until-t))return t-s.elapsed+left/net;
+  left-=net*(until-t);
+  t=until;
+  if(t>=cut){halving++;subsidy=Math.floor(subsidy/2);}
+  if(t===retarget){difficulty=difficultyAt(t);retarget=nextRetarget(t);}
+ }
+ return Infinity;
+}
 function setMining(s,running){if(campaignDone(s)||s.paused)return false;s.mining=Boolean(running);return true;}
-function baseCost(item,owned){return Math.ceil(item.cost*1.28**Math.max(0,owned-(item.id==='laptop'?1:0)));}
+const PRICE_STEP=1.28;
+function baseCost(item,owned){return Math.ceil(item.cost*PRICE_STEP**Math.max(0,owned-(item.id==='laptop'?1:0)));}
 function basePrice(s,item){return baseCost(item,s.owned[item.id]||0);}
 function price(s,item){return floatSats(s,item,basePrice(s,item));}
 function priceUsd(s,item){return costUsd(s,item,basePrice(s,item));}
-// Resale is 60% of the catalogue price for that unit, scaled by the lower of
-// today's price factor and the average factor the fleet was bought at. Buying
-// before a BTC crash and selling after it therefore never returns more sats.
+// Units get 28% dearer with each purchase. Weight the BTC price factors
+// by their catalogue costs. Otherwise a few expensive
+// early GPUs inflate the resale cap on a much larger, cheaper fleet.
+// Selling removes the top price step and its share of the same basis.
 function factorNow(s,item){return priceFactor(item,usdNow(s));}
-function recordFactor(s,item,count,f){s.buyFactor??={};const prev=s.owned[item.id]||0;const old=s.buyFactor[item.id]??1;const avg=(old*prev+f*count)/(prev+count);if(Math.abs(avg-1)<1e-12)delete s.buyFactor[item.id];else s.buyFactor[item.id]=avg;}
+function recordFactor(s,item,count,f){
+ if(!s.buyFactor)s.buyFactor={};
+ const prev=Math.max(0,(s.owned[item.id]||0)-(item.id==='laptop'?1:0));
+ const old=s.buyFactor[item.id]??1;
+ // Sum of the new geometric price steps divided by the sum of all steps.
+ const share=(1-PRICE_STEP**(-count))/(1-PRICE_STEP**(-prev-count));
+ const avg=old*(1-share)+f*share;
+ if(Math.abs(avg-1)<1e-12)delete s.buyFactor[item.id];
+ else s.buyFactor[item.id]=avg;
+}
 function sellValue(s,id){const owned=s.owned[id]||0;if(!owned||(id==='laptop'&&owned<=1))return 0;const h=HARDWARE.find(x=>x.id===id);if(!h)return 0;return Math.ceil(baseCost(h,owned-1)*Math.min(factorNow(s,h),s.buyFactor?.[id]??1))*.6;}
 function canBuy(s,item){const m=metrics(s);if(campaignDone(s)||date(s)>=CAMPAIGN_END)return 'Campaign complete';if(s.paused)return 'Resume to buy';if(year(s)+1e-8<item.year)return 'Unlocks '+Math.floor(item.year);if(s.debt>0)return 'Clear power bill';if(s.sats<price(s,item))return 'Need more sats';if(m.baseWatts+item.watts>m.capacity)return 'More capacity needed';return '';}
 function buy(s,id){const item=HARDWARE.find(h=>h.id===id);if(!item||canBuy(s,item))return false;const cost=price(s,item);s.sats-=cost;recordFactor(s,item,1,factorNow(s,item));s.owned[id]=(s.owned[id]||0)+1;return true;}
@@ -1378,7 +1440,7 @@ function deliverHardware(s,h,count,costPaid){
  recordFactor(s,h,count,dealFactor);
  // Prevent immediate resale of discounted deal units from exceeding 60% of the deal price.
  if((s.buyFactor?.[h.id]??1)>maxFactor){
-  s.buyFactor??={};
+  if(!s.buyFactor)s.buyFactor={};
   if(Math.abs(maxFactor-1)<1e-12)delete s.buyFactor[h.id];
   else s.buyFactor[h.id]=maxFactor;
  }
@@ -1420,7 +1482,7 @@ function shopAlerts(s){
  if(!recent.length)recent=unlockedHw.slice(-2);
  const hwWorth=recent.some(h=>{
   if(canBuy(s,h))return false;
-  const pb=paybackSeconds(s,h);
+  const pb=projectedPayback(s,h);
   return pb!==null&&pb<=rem;
  });
  const curRunning=metrics({...s,paused:false,mining:true});
@@ -1463,7 +1525,10 @@ function tick(s,delta){
  if(s.paused)return [];
  const events=[];let left=Math.min(delta,60);
  while(left>1e-8){
-  const dt=Math.min(left,1,END_SECONDS-s.elapsed),oldEra=eraIndex(s),oldSpike=activeFeeSpike(s)?.id||null,oldMoment=latestHistoryMoment(s);
+  // A slow frame or an offline tick must not mine through a retarget at
+  // the previous difficulty. A stale adjustment from a save fires below.
+  const untilRetarget=s.nextAdjustment>s.elapsed?s.nextAdjustment-s.elapsed:Infinity;
+  const dt=Math.min(left,1,untilRetarget,END_SECONDS-s.elapsed),oldEra=eraIndex(s),oldSpike=activeFeeSpike(s)?.id||null,oldMoment=latestHistoryMoment(s);
   const m=metrics(s);bill(s,m.cost*dt);s.hashes+=m.hashrate*dt;
   if(m.pooled){
    if(m.gross>0)credit(s,m.gross*dt,true);
@@ -1491,8 +1556,8 @@ function tick(s,delta){
   const targetHalvings=HALVINGS.filter(d=>date(s)>=d).length;
   if(targetHalvings>s.halvings){s.halvings=targetHalvings;events.push({type:'halving',reward:reward(s)});}
   if(s.elapsed>=s.nextAdjustment){
-   const before=s.difficulty;s.difficulty=Math.max(1,curve(DIFFICULTY_CURVE,year(s))*1.12**Math.max(0,year(s)-2028));
-   s.lastAdjustment=(s.difficulty/before-1)*100;s.nextAdjustment=Math.floor(s.elapsed/30+1)*30;
+   const before=s.difficulty;s.difficulty=difficultyAt(s.elapsed);
+   s.lastAdjustment=(s.difficulty/before-1)*100;s.nextAdjustment=nextRetarget(s.elapsed);
    events.push({type:'difficulty',percent:s.lastAdjustment});
   }
   if(eraIndex(s)>oldEra)events.push({type:'era',index:eraIndex(s)});
@@ -1533,11 +1598,19 @@ function parseSave(raw){try{if(typeof raw!=='string'||raw.length>200000)return n
  const previous=x.campaign?.id===PREVIOUS_CAMPAIGN_ID||x.campaign===undefined;
  // Refund removed click-only upgrades once, without discarding the wallet or fleet.
  if(previous){for(const [id,cost] of [['ram',4e9],['internet',10e9]])if(x.upgrades.includes(id))credit(s,cost,false);}
- // Never apply the new offline/calendar rules retroactively to an older save.
- s.rulesUpdated=previous||x.rulesUpdated===true;
+ // V1 treasury runs already use the wallet goal. Keep completed scores.
+ // Pause active saves once, without charging a different economy for time away.
+ const rebalance=x.campaign?.id===V1_TREASURY_ID&&!x.campaign.result;
+ if(previous||rebalance){
+  s.nextAdjustment=nextRetarget(s.elapsed);
+  const last=s.elapsed<FIRST_RETARGET?0:Math.max(FIRST_RETARGET,s.nextAdjustment-RETARGET_INTERVAL);
+  s.difficulty=difficultyAt(last);
+  s.lastAdjustment=0;
+ }
+ s.rulesUpdated=previous||rebalance||x.rulesUpdated===true;
  if(s.rulesUpdated){s.paused=true;s.savedAt=Date.now();}
  if(x.campaign!==undefined){
-  if(!x.campaign||![CAMPAIGN_ID,PREVIOUS_CAMPAIGN_ID].includes(x.campaign.id)||![null,'won','lost','legacy'].includes(x.campaign.result))return null;
+  if(!x.campaign||![CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID].includes(x.campaign.id)||![null,'won','lost','legacy'].includes(x.campaign.result))return null;
   s.campaign={id:CAMPAIGN_ID,result:previous&&x.campaign.result?'legacy':x.campaign.result};
   if(campaignDone(s)&&s.elapsed<END_SECONDS-1e-8)return null;
   if(s.campaign.result==='won'&&!campaignInfo(s).targetMet)return null;
@@ -1552,8 +1625,8 @@ function parseSave(raw){try{if(typeof raw!=='string'||raw.length>200000)return n
  s.log=Array.isArray(x.log)?x.log.filter(l=>l&&typeof l.text==='string'&&l.text.length<300&&typeof l.time==='number').slice(0,25):[];return s;
  }catch{return null;}}
 
-return {number,signedNumber,compact,hash,watts,duration,initial,random,year,date,bitcoin,btcAmount,usdAmount,yearTime,anchorPrice,usdToSats,priceFactor,floatSats,costUsd,facilityCost,energyCost,upgradeCost,usdNow,exactSats,dollars,historicalPrice,priceWindow,latestHistoryMoment,valuation,campaignDone,campaignInfo,eraIndex,curve,reward,activeFeeSpike,blockPayout,poolUnlocked,setPool,tuningUnlocked,tuningMode,setTuning,halvingInfo,metrics,hardwareEconomics,paybackSeconds,setMining,basePrice,price,priceUsd,sellValue,canBuy,buy,buyFacility,buyUpgrade,setEnergy,nextHardwareToggle,toggleHardware,setHardwareActive,adjustHardware,unprofitableModels,shutdownUnprofitable,sell,sellAll,sellUnprofitable,resolveDilemma,shopAlerts,discoveries,achievements,manual,tick,offline,serialize,parseSave};})();
-(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;
+return {number,signedNumber,compact,hash,watts,duration,initial,random,year,date,bitcoin,btcAmount,usdAmount,yearTime,anchorPrice,usdToSats,priceFactor,floatSats,costUsd,facilityCost,energyCost,upgradeCost,usdNow,exactSats,dollars,historicalPrice,priceWindow,latestHistoryMoment,valuation,campaignDone,campaignInfo,eraIndex,curve,reward,activeFeeSpike,blockPayout,poolUnlocked,setPool,tuningUnlocked,tuningMode,setTuning,halvingInfo,metrics,hardwareEconomics,paybackSeconds,projectedPayback,setMining,basePrice,price,priceUsd,sellValue,canBuy,buy,buyFacility,buyUpgrade,setEnergy,nextHardwareToggle,toggleHardware,setHardwareActive,adjustHardware,unprofitableModels,shutdownUnprofitable,sell,sellAll,sellUnprofitable,resolveDilemma,shopAlerts,discoveries,achievements,manual,tick,offline,serialize,parseSave};})();
+(()=>{const {GAME_VERSION,PRICE_FLOAT,YEAR_SECONDS,START,YEAR_MS,HASH_ACCEL,SAVE_KEY,CAMPAIGN_ID,V1_TREASURY_ID,PREVIOUS_CAMPAIGN_ID,CAMPAIGN_END,CAMPAIGN_TARGET,OFFLINE_CAP,POOL_UNLOCK_YEAR,POOL_FEE,TUNING_UNLOCK_YEAR,TUNING,ERAS,HARDWARE,FACILITIES,ENERGY,UPGRADES,FIRST_RETARGET,RETARGET_INTERVAL,DIFFICULTY_CURVE,HALVINGS,FEE_SPIKES,DILEMMAS,STAGE_NAMES,ACHIEVEMENTS,HISTORY_MOMENTS}=D;
 const $=id=>document.getElementById(id);
 const paths={coin:'M12 2v20M8 5h6a4 4 0 0 1 0 8H8m0-8v14h7a3 3 0 0 0 0-6',activity:'M2 12h4l3-8 6 16 3-8h4',network:'M8 4h8v5H8zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4M6 16v-3h12v3',cut:'M9 9l12 12M9 15l12-12M3 3h3l3 3v3H6L3 6zM3 15h3l3 3v3H6l-3-3z',cpu:'M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4',box:'M3 6l9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12',server:'M4 3h16v7H4zM4 14h16v7H4zM7 6h.01M7 17h.01M13 6h4M13 17h4',bolt:'M13 2L4 14h7l-1 8 10-13h-8z',globe:'M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20',award:'M12 2l3 2h4v4l2 3-2 3v4h-4l-3 2-3-2H5v-4l-2-3 2-3V4h4zM9 11l2 2 4-4',hash:'M5 9h14M4 15h14M10 3L6 21M18 3l-4 18',clock:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7v5l3 2',book:'M12 5C8 2 5 3 2 4v16c4-2 6-2 10 0 4-2 6-2 10 0V4c-3-1-6-2-10 1zM12 5v15',wrench:'M14 3l-3 4 2 4 4 1 4-3a7 7 0 0 1-9 7l-6 6-4-4 6-6a7 7 0 0 1 6-9',volume:'M3 9h4l5-4v14l-5-4H3zM16 8c3 2 3 6 0 8M19 4c6 5 6 11 0 16',mute:'M3 9h4l5-4v14l-5-4H3zM17 9l5 6M22 9l-5 6',pause:'M7 4h3v16H7zM14 4h3v16h-3z',play:'M6 3l15 9-15 9z',settings:'M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8',check:'M5 12l4 4L19 6',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',close:'M6 6l12 12M18 6L6 18',arrow:'M5 12h14M14 7l5 5-5 5',home:'M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7'};
 const icon=(name)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.box}"/></svg>`;
@@ -1626,7 +1699,7 @@ function stepFx(dt,m){
 function sound(kind){
  if(!state.sound)return;
  try{
-  audioContext??=new (window.AudioContext||window.webkitAudioContext)();
+  if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
   if(audioContext.state==='suspended')audioContext.resume();
   const map={
    block:[440,554,659,880],
@@ -1759,7 +1832,7 @@ function inspectRig(){
   floatPop(`${bad.length} unprofitable · check Fleet`,'warn-pop');
   openFleetPanel();
  }else{
-  const netLabel=`${m.net>=0?'+':''}${G.compact(m.net)}/s · ${m.units} ${m.units===1?'rig':'rigs'} ok`;
+  const netLabel=`${m.net>=0?'+':''}${G.btcAmount(m.net)}/s · ${m.units} ${m.units===1?'rig':'rigs'} ok`;
   floatPop(netLabel,'miss');
   spawnBurst(m.tuning==='eco'?'#59ccb9':'#f5a63a',8,.65);
  }
@@ -1767,18 +1840,12 @@ function inspectRig(){
 }
 
 // --- Payback & Action Panel Rendering ---------------------------------------
-function paybackText(h){
- const seconds=G.paybackSeconds(state,h);
- if(seconds===null)return {text:'Losing sats',pastDeadline:false,unprofitable:true};
- const remaining=G.campaignInfo(state).remaining;
- const pastDeadline=seconds>remaining;
- const total=Math.max(0,Math.round(seconds));
- let label;
- if(total>=86400)label=`${Math.floor(total/86400)}d ${Math.floor(total%86400/3600)}h payback`;
- else if(total>=3600)label=`${Math.floor(total/3600)}h ${Math.floor(total%3600/60)}m payback`;
- else if(total>=60)label=`${Math.floor(total/60)}m ${String(total%60).padStart(2,'0')}s payback`;
- else label=`${total}s payback`;
- return {text:pastDeadline?`${label} · past end`:label,pastDeadline,unprofitable:false};
+function paybackText(h,margin){
+ const seconds=G.projectedPayback(state,h,margin);
+ if(seconds===null)return {text:'Losing sats',className:'negative'};
+ if(!Number.isFinite(seconds))return {text:G.year(state)<2011?'Power bills start first':'No payback by finish',className:'warn'};
+ const time=seconds<1?'under 1s':seconds<60?Math.ceil(seconds)+'s':G.duration(seconds);
+ return {text:'Est. payback '+time,className:'positive'};
 }
 function buyReasonLabel(reason){
  if(!reason)return '';
@@ -1796,7 +1863,7 @@ function hardwareCard(h,locked=false){
    <div><h3 class="card-title">${h.name}</h3><p class="card-spec">+${G.hash(h.hash)} · ${G.watts(h.watts)}</p></div>
    ${n?`<span class="owned-count">×${n}</span>`:''}
   </div>
-  <div class="card-projection" data-margin="${h.id}"></div>
+  ${locked?`<p class="card-note">Launch price · ${G.btcAmount(h.cost)}</p>`:`<div class="card-projection" data-margin="${h.id}"></div>`}
   ${locked?`<div class="locked-label">${icon('lock')} <span data-unlock="${h.id}"></span></div>`:`<button type="button" class="buy-button" data-buy="${h.id}"><span>Buy</span><strong>${G.btcAmount(G.price(state,h))}</strong></button>`}
  </article>`;
 }
@@ -1827,7 +1894,7 @@ function updateFleetMetrics(container){
   const id=el.dataset.fleetMargin,h=HARDWARE.find(x=>x.id===id),m=G.hardwareEconomics(state,h);
   const active=(state.owned[id]||0)-(state.disabled[id]||0);
   const netSign=m.net>=0?'+':'',totalNet=m.net*active,totalSign=totalNet>=0?'+':'';
-  el.textContent=`Unit: ${netSign}${G.compact(m.net)}/s (${G.compact(m.gross)} − ${G.compact(m.cost)} pwr)\nActive: ${active?`${totalSign}${G.compact(totalNet)}/s`:'Switched off'}`;
+  el.textContent=`Unit: ${netSign}${G.btcAmount(m.net)}/s (power ${G.btcAmount(m.cost)}/s)\nActive: ${active?`${totalSign}${G.btcAmount(totalNet)}/s`:'Switched off'}`;
   el.className='card-projection fleet-card-margin '+(m.net>=0?'positive':'negative');
   el.closest('.fleet-card')?.classList.toggle('unprofitable-card',active>0&&m.net<0);
  }
@@ -1917,10 +1984,10 @@ function renderShop(){
  }
  if(shop==='fleet'){updateFleetMetrics($('shop-content'));}
  for(const el of $('shop-content').querySelectorAll('[data-margin]')){
-  const h=HARDWARE.find(x=>x.id===el.dataset.margin),m=G.hardwareEconomics(state,h),pb=paybackText(h);
-  el.innerHTML=`<span>${m.net>=0?'+':''}${G.compact(m.net)}/s</span><span>${pb.text}</span>`;
-  el.title='At current BTC price, difficulty, tariff & firmware tuning.';
-  el.className='card-projection '+(pb.unprofitable?'negative':pb.pastDeadline?'warn':'positive');
+  const h=HARDWARE.find(x=>x.id===el.dataset.margin),m=G.hardwareEconomics(state,h),pb=paybackText(h,m);
+  el.innerHTML=`<span>${m.net>=0?'+':''}${G.btcAmount(m.net)}/s</span><span>${pb.text}</span>`;
+  el.title='Estimated campaign time to recover the price after power, difficulty changes and halvings. Assumes today’s BTC price and settings.';
+  el.className='card-projection '+pb.className;
  }
  for(const btn of $('shop-content').querySelectorAll('[data-buy]')){
   const h=HARDWARE.find(x=>x.id===btn.dataset.buy),reason=G.canBuy(state,h),label=buyReasonLabel(reason);
@@ -2019,10 +2086,10 @@ function renderMarket(){
   return [x,y];
  });
  const line=pts.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
- const area=`${line} L${pts.at(-1)[0].toFixed(1)},${H} L${pts[0][0].toFixed(1)},${H} Z`;
+ const area=`${line} L${pts[pts.length-1][0].toFixed(1)},${H} L${pts[0][0].toFixed(1)},${H} Z`;
  const stroke=up?'#7bd897':'#f07f6f';
  const fill=up?'rgba(123,216,151,0.16)':'rgba(240,127,111,0.16)';
- const [lx,ly]=pts.at(-1);
+ const [lx,ly]=pts[pts.length-1];
  svg.innerHTML=`<path d="${area}" fill="${fill}" stroke="none"/><path d="${line}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.8" fill="${stroke}" stroke="#090d12" stroke-width="1.2"/>`;
 }
 
@@ -2044,10 +2111,12 @@ function render(){
  $('goal-fill').style.width=c.progress*100+'%';
  $('goal-meter').setAttribute('aria-valuenow',String(Math.min(50000,c.held/1e8)));
  $('campaign-goal').classList.toggle('target-met',c.targetMet&&c.result!=='legacy');
- $('live-net').textContent=(m.net>=0?'+':'')+G.compact(m.net)+'/s';
+ const [net,unit]=G.btcAmount(m.net).split(' ');
+ $('net-label').textContent=unit==='BTC'?'NET BTC/S':'NET SATS/S';
+ $('live-net').textContent=(m.net>=0?'+':'')+net;
  $('live-net').className=m.net>=0?'positive':'negative';
  $('hud-net-cell').title=`Income: ${G.compact(m.gross)} sats/s · Power: ${G.compact(m.cost)} sats/s`;
- $('live-power').textContent=G.year(state)<2011?'Free before 2011':state.debt>0?`Due ${G.btcAmount(state.debt)}`:`−${G.compact(m.cost)}/s pwr`;
+ $('live-power').textContent=G.year(state)<2011?'Free before 2011':state.debt>0?`Due ${G.btcAmount(state.debt)}`:`Pwr −${G.btcAmount(m.cost).replace(' BTC','₿')}`;
  $('live-power').className=state.debt>0?'negative':'';
  $('live-hash').textContent=G.hash(m.hashrate);
  $('live-difficulty').textContent=`${G.compact(state.difficulty)}× · adj ${G.duration(state.nextAdjustment-state.elapsed)}`;
@@ -2182,10 +2251,10 @@ function settings(){
  openModal('Settings & saves',`<p>Progress saves locally every ten seconds. Export a JSON backup to move your run between browsers.</p><div class="setting-row"><div><strong>Save progress</strong><p>${storageOK?'Local browser storage is active.':'Browser storage unavailable — export a backup.'}</p></div><button type="button" class="secondary-button" data-save-now>Save now</button></div><div class="setting-row"><div><strong>Export backup</strong><p>Download a compact JSON snapshot of your run.</p></div><button type="button" class="secondary-button" data-export>Export save</button></div><div class="setting-row"><div><strong>Restore backup</strong><p>Load a previously exported save file.</p></div><button type="button" class="secondary-button" data-import>Import save</button></div><div class="setting-row"><div><strong>Sound effects</strong><p>Synthesized clicks, tuning chimes and block chords.</p></div><button type="button" class="secondary-button" data-toggle-sound>${state.sound?'On':'Off'}</button></div>`,`<button type="button" class="danger-button" data-reset>Start new run</button><button type="button" class="primary-button" data-close>Back to mine</button>`);
 }
 function showRulesUpdate(){
- openModal('Your mining business has changed.',`<p>Your wallet and equipment are preserved. The run is paused so you can review the updated rules.</p><p>The goal is <strong>50,000 BTC still held at the finish</strong>. Removed click-only upgrades were refunded. Power bills use Coin Metrics daily historical prices.</p>`,`<button type="button" class="primary-button" data-accept-rules>Resume run</button><button type="button" class="secondary-button" data-export>Export save</button><button type="button" class="secondary-button" data-close>Keep paused</button>`);
+ openModal('Mining economics have changed.',`<p>Your run is paused. Your wallet and machines are intact, and no time passed while you were away.</p><p>Competition ramps up sooner. Hydro sites and campuses cost less, and resale now accounts for what you spent at each price level.</p><p>Keep playing from here or start a fresh run in Settings to try the new economy from 2009.</p>`,`<button type="button" class="primary-button" data-accept-rules>Resume run</button><button type="button" class="secondary-button" data-export>Export save</button><button type="button" class="secondary-button" data-close>Keep paused</button>`);
 }
 function notes(){
- openModal('The real thing. The game.',`<p><strong>Hashrate Hero</strong> is a historically grounded Bitcoin mining management game. It does not mine real cryptocurrency.</p><h3>Firmware tuning (unlocks 2011)</h3><p>Real miners tune firmware for market conditions. <strong>Eco</strong> undervolts rigs (−20% hashrate, −35% power) to survive bear markets and halvings; <strong>Turbo</strong> overclocks (+25% hashrate, +45% power) to maximize output during bull runs, fee spikes, and difficulty drops.</p><h3>Solo vs. Pool mining (unlocks late 2010)</h3><p>Switch between <strong>Solo</strong> (0% fee, random whole-block payouts) and <strong>Pool</strong> (2% fee, smooth continuous sats/s) to stabilize cash flow against power bills.</p><h3>Historical prices, halvings &amp; fees</h3><p>Wallet valuation, electricity bills, and post-unlock shop prices use <strong>Coin Metrics daily USD closing prices</strong> (18 Jul 2010 – 4 Sep 2026). Subsidies halve on exact Bitcoin halving dates; historic congestion windows (2017 bull run +30%, 2023 Ordinals +25%, 2024 Halving &amp; Runes +45%) boost block revenue. Difficulty includes the mid-2021 ~44% China migration drop.</p><h3>Hardware pricing &amp; resale</h3><p>Hardware, sites and power contracts keep their unlock-day USD anchor so BTC prices float inversely with BTC/USD. Resale pays 60% of today’s price, capped at 60% of your purchase basis. Two historical offers appear as fixed-BTC quotes.</p><p><a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener noreferrer">Data by Coin Metrics</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> · <a href="https://developer.bitcoin.org/devguide/mining.html" target="_blank" rel="noopener noreferrer">Bitcoin Mining Guide</a></p>`,`<button type="button" class="primary-button" data-close>Back to mine</button>`);
+ openModal('The real thing. The game.',`<p><strong>Hashrate Hero</strong> is a historically grounded Bitcoin mining management game. It does not mine real cryptocurrency.</p><h3>Will a new miner pay for itself?</h3><p>Check the estimated payback on its card. It includes power, difficulty changes and halvings at today’s BTC price and settings. Early estimates run until free power ends in 2011. After that, they run until the finish. Solo luck and market moves can change the result.</p><h3>Firmware tuning (unlocks 2011)</h3><p>Real miners tune firmware for market conditions. <strong>Eco</strong> undervolts rigs (−20% hashrate, −35% power) to survive bear markets and halvings; <strong>Turbo</strong> overclocks (+25% hashrate, +45% power) to maximize output during bull runs, fee spikes, and difficulty drops.</p><h3>Solo vs. Pool mining (unlocks late 2010)</h3><p>Switch between <strong>Solo</strong> (0% fee, random whole-block payouts) and <strong>Pool</strong> (2% fee, smooth continuous sats/s) to stabilize cash flow against power bills.</p><h3>Historical prices, halvings &amp; fees</h3><p>Wallet valuation, electricity bills, and post-unlock shop prices use <strong>Coin Metrics daily USD closing prices</strong> (18 Jul 2010 – 4 Sep 2026). Subsidies halve on exact Bitcoin halving dates; historic congestion windows (2017 bull run +30%, 2023 Ordinals +25%, 2024 Halving &amp; Runes +45%) boost block revenue. Difficulty includes the mid-2021 ~44% China migration drop.</p><h3>Hardware pricing &amp; resale</h3><p>Hardware, sites and power contracts keep their unlock-day USD anchor so BTC prices float inversely with BTC/USD. Resale pays 60% of today’s price, capped at 60% of your purchase basis. Two historical offers appear as fixed-BTC quotes.</p><p><a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener noreferrer">Data by Coin Metrics</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> · <a href="https://developer.bitcoin.org/devguide/mining.html" target="_blank" rel="noopener noreferrer">Bitcoin Mining Guide</a></p>`,`<button type="button" class="primary-button" data-close>Back to mine</button>`);
 }
 function exportFile(raw=G.serialize(state),filename='hashrate-hero-save.json'){const blob=new Blob([raw],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function showOffline(result){

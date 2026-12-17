@@ -1,320 +1,325 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hashrate Hero — HodlSolo</title>
-  <meta name="description" content="Hashrate Hero (version 1.6) is a free browser strategy game through 17 years of Bitcoin mining history. Start with a spare laptop in January 2009 and try to finish on 5 September 2026 with 50,000 BTC still in your wallet.">
-  <meta name="theme-color" content="#090b0c">
+  <title>Hashrate Hero | Free Bitcoin mining strategy game by HodlSolo</title>
+  <meta name="description" content="Start with a laptop in 2009. Build a fleet, manage cash and face four Bitcoin halvings. Can you finish with 50,000 BTC on 5 September 2026? Play free in your browser.">
+  <meta name="theme-color" content="#080e16">
   <meta name="author" content="HodlSolo">
-  <meta property="og:title" content="Hashrate Hero — HodlSolo">
-  <meta property="og:description" content="A free browser strategy game through 17 years of Bitcoin mining history. Start with a spare laptop in January 2009 and try to finish on 5 September 2026 with 50,000 BTC still in your wallet.">
+  <meta property="og:title" content="Hashrate Hero | Bitcoin mining strategy game">
+  <meta property="og:description" content="One laptop, 43 decisions and four halvings. Can you finish 17 years of Bitcoin mining history with 50,000 BTC still in your wallet?">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hodlsolo.com/hashrate-hero/">
   <meta property="og:image" content="https://hodlsolo.com/hashrate-hero/assets/og-image.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hashrate Hero: a Bitcoin mining strategy game by HodlSolo">
+  <meta property="og:image:alt" content="Hashrate Hero artwork showing the journey from a laptop to a hydro-powered mine.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hashrate Hero — HodlSolo">
-  <meta name="twitter:description" content="A free browser strategy game through 17 years of Bitcoin mining history. Finish 5 September 2026 with 50,000 BTC still in your wallet.">
+  <meta name="twitter:title" content="Hashrate Hero | Bitcoin mining strategy game">
+  <meta name="twitter:description" content="Build a mining operation from a spare laptop. Face 43 decisions and four halvings in this free browser game.">
   <meta name="twitter:image" content="https://hodlsolo.com/hashrate-hero/assets/og-image.webp">
   <link rel="canonical" href="https://hodlsolo.com/hashrate-hero/">
   <link rel="me" href="nostr:npub1f69t2s7uzljr626ctm0k3mufx5vlv4a2jqwac0w0gxwghp4w5zpq0jva3d">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="page.css">
+  <link rel="preload" href="assets/barlow-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="page.css?v=16">
+  <noscript><style>.nav-toggle { display: none }</style></noscript>
+  <script defer src="../script.js"></script>
+  <script defer src="page.js"></script>
 </head>
-<body class="hh-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.3-1.26l13 8a1.5 1.5 0 0 1 0 2.52l-13 8A1.5 1.5 0 0 1 5 20Z"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 24 24">
+      <path d="M5 5h8a3.5 3.5 0 0 1 0 7H8h6a3.5 3.5 0 0 1 0 7H5M8 5v14M10 2v3m4-3v3m-4 14v3m4-3v3" stroke-width="2.4"/>
+    </symbol>
+  </svg>
   <header class="site-header">
-    <div class="shell nav-wrap">
-      <a class="brand" href="../index.html" aria-label="HodlSolo home">
-        <span class="brand-mark">₿</span>
-        <span>HODLSOLO</span>
+    <div class="shell navigation">
+      <a class="brand" href="../" aria-label="HodlSolo home">
+        <svg aria-hidden="true"><use href="#coin"/></svg>HodlSolo
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">[ MENU ]</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="../index.html#bitcoin">BITCOIN</a>
-        <a href="../index.html#creative">CREATIVE</a>
-        <a href="../index.html#about">ABOUT</a>
-        <a href="/hashrate-hero/" aria-current="page">HASHRATE HERO</a>
-        <a class="nav-contact" href="../contact.html">CONTACT ↗</a>
+      <nav id="site-nav" class="site-nav" aria-label="Game navigation">
+        <a href="#eras">Mining eras</a>
+        <a href="#halvings">Halving challenge</a>
+        <a href="#how-to-play">How to play</a>
       </nav>
+      <a class="button small" href="play/"><svg aria-hidden="true"><use href="#play-icon"/></svg>Play now</a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="shell">
-        <div class="hh-hero-grid">
-          <div class="hh-hero-copy">
-            <div class="hh-kicker-row">
-              <p class="eyebrow" style="margin:0">HODLSOLO / GAME</p>
-              <span class="tag live">LIVE</span>
-              <span class="tag">V1.6</span>
-              <span class="tag">FREE</span>
-              <span class="tag">BROWSER</span>
-            </div>
-            <h1>Hashrate<br><span>Hero.</span></h1>
-            <p class="hero-copy">Hashrate Hero is a free browser strategy game through 17 years of Bitcoin mining history. Start with a spare laptop in January 2009, scale up through GPUs, ASICs, and hydro campuses, tune your firmware, survive four halvings and real historical price swings, and try to finish on 5 September 2026 with 50,000 BTC still in your wallet.</p>
-            <div class="hero-actions">
-              <a class="button primary" href="play/">PLAY HASHRATE HERO →</a>
-              <a class="button" href="#how-to-play">HOW IT WORKS ↓</a>
-            </div>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="shell intro">
+        <div class="hero-copy">
+          <p class="eyeline">Bitcoin mining strategy <span class="version">v1.6</span></p>
+          <h1 id="game-title">Hashrate <span>Hero</span></h1>
+          <p class="lead">Start with a spare laptop in 2009. Can you grow your fleet, pay the bills and still have <strong>50,000 BTC</strong> in your wallet on <time datetime="2026-09-05">5 September 2026</time>?</p>
+          <div class="actions">
+            <a class="button primary" href="play/"><svg aria-hidden="true"><use href="#play-icon"/></svg>Play for free</a>
+            <a class="button secondary" href="#how-to-play">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3.5 2 4.4v15c3-1 7-.5 10 1.4 3-1.9 7-2.4 10-1.4v-15C19 3.5 15 4 12 6Zm0 0v14.8"/></svg>
+              How to play
+            </a>
           </div>
-          <figure class="hh-poster">
-            <img src="assets/poster.webp" width="1122" height="1402" alt="Official Hashrate Hero artwork: the game logo above an isometric island that grows from a laptop on a wooden desk, through GPU rigs, ASIC racks and a shipping-container mine, to a hydro-powered campus in the mountains, with the line ‘It starts with a laptop. 2009–2026’.">
-          </figure>
-          </div>
+          <p class="fineprint">Play in your browser <span>·</span> No sign-up</p>
         </div>
-
-        <div class="hh-facts" aria-label="Game facts">
-          <div class="metric"><strong>32 min</strong><span>A full run is about 32 minutes at 1× speed, or about 8 minutes at 4×. One year takes 110 seconds at 1×.</span></div>
-          <div class="metric"><strong>50,000 BTC</strong><span>The amount you must still hold on 5 September 2026.</span></div>
-          <div class="metric"><strong>8 eras</strong><span>From a spare laptop in 2009 to a global-scale campus in 2025.</span></div>
-          <div class="metric"><strong>4 halvings</strong><span>The 2012, 2016, 2020 and 2024 subsidy cuts all occur in a run.</span></div>
+        <div class="artwork">
+          <img src="assets/poster.webp" width="1122" height="1402" fetchpriority="high" alt="A lamp lights a laptop on a wooden desk. Stone steps climb past GPU rigs, a container mine and a hydro plant to a mountain campus.">
         </div>
       </div>
     </section>
 
-    <section class="section" id="screenshots" aria-labelledby="shots-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-kicker">01 / THE OPERATION</p>
-          <div>
-            <h2 class="section-title" id="shots-title">From a desk to a campus.</h2>
-            <p class="section-intro">You run a mining business against real calendar time, compressed. The game fits one screen: a slim status bar across the top, your rig on the left, and a Miners, Site &amp; Power and Fleet panel on the right.</p>
+    <div class="facts">
+      <ul class="shell" aria-label="Campaign at a glance">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M10 3v6m12-6v6M4 13h24M10 18h2m4 0h1m4 0h1m-12 5h2m4 0h1"/></svg>
+          <strong>17</strong> years of history
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M11 7V3m5 4V3m5 4V3M11 29v-4m5 4v-4m5 4v-4M3 11h4m-4 5h4m-4 5h4m18-10h4m-4 5h4m-4 5h4"/><rect x="12" y="12" width="8" height="8" rx="1"/></svg>
+          <strong>8</strong> mining eras
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="25" cy="7" r="3"/><circle cx="16" cy="26" r="3"/><path d="M7 10v2c0 7 9 2 9 10v1m9-13v2c0 7-9 2-9 10"/></svg>
+          <strong>43</strong> decisions
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 3a13 13 0 0 0 0 26ZM18 3a13 13 0 0 1 0 26Z M19 12l5-5m-5 13 9-9m-9 17 10-10"/></svg>
+          <strong>4</strong> halvings
+        </li>
+      </ul>
+    </div>
+
+    <section class="shell block eras" id="eras" aria-labelledby="era-title">
+      <div id="screenshots">
+        <p class="eyeline">In the game</p>
+        <h2 id="era-title">From laptop to campus</h2>
+        <p>Pick a year to see the mine, power use and wallet balance from a sample run.</p>
+      </div>
+      <div class="timeline" aria-label="Start year of each mining era" role="group">
+        <a href="#era-2009">2009</a>
+        <a href="#era-2010">2010</a>
+        <a href="#era-2011">2011</a>
+        <a href="#era-2013">2013</a>
+        <a href="#era-2015">2015</a>
+        <a href="#era-2020">2020</a>
+        <a href="#era-2022">2022</a>
+        <a href="#era-2025">2025</a>
+      </div>
+      <div class="scenes">
+        <article id="era-2009">
+          <img src="assets/eras/2009.webp" alt="A spare laptop mining on the desk beside the bed." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2009-01-03">3 Jan 2009</time> · Bedroom</p>
+            <h3>Genesis era</h3>
+            <p>Your laptop mines automatically. When it finds its first block, the clock starts and you have 50 BTC to spend. Buy a faster CPU now or save for a desktop?</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>1 MH/s</dd></div>
+              <div><dt>Power</dt><dd>70 W</dd></div>
+              <div><dt>Wallet</dt><dd>0 BTC</dd></div>
+            </dl>
           </div>
-        </div>
-        <figure class="hh-shot hh-shots-featured">
-          <img src="assets/shot-genesis-v11.webp" width="1400" height="1011" alt="Hashrate Hero version 1.1 in January 2009: a spare laptop mining on a desk, a 50 BTC wallet, the era timeline and speed controls at the top, and the Miners panel on the right.">
-          <figcaption><strong>Genesis era</strong> January 2009. You begin with one spare laptop and a 50 BTC block subsidy. The status bar, the 1×/2×/4× speed control and the era timeline sit along the top.</figcaption>
-        </figure>
-        <div class="hh-shots-pair">
-          <figure class="hh-shot">
-            <img src="assets/shot-miners-v11.webp" width="1400" height="1011" alt="Hashrate Hero in April 2018: a mining room on the isometric stage with Eco, Stock and Turbo firmware buttons and a Solo or Pool switch below it, a one-year Bitcoin price sparkline above it, and S9 hardware in the Miners panel with prices in BTC.">
-            <figcaption><strong>Professional mining</strong> By 2018 the shop is full of ASICs, priced in BTC. The rig stage shows the firmware mode (here Turbo), a one-year price chart and the payout mode.</figcaption>
-          </figure>
-          <figure class="hh-shot">
-            <img src="assets/shot-fleet-v11.webp" width="1400" height="1011" alt="The Fleet tab in Hashrate Hero, with individual mining racks and Antminer units that can be switched on or off or sold, and a button to sell unprofitable models.">
-            <figcaption><strong>Fleet tab</strong> Switch off or sell machines whose running costs exceed their expected income. Resale values account for the prices you paid as your fleet grew.</figcaption>
-          </figure>
-        </div>
-        <div class="hh-shots-pair">
-          <figure class="hh-shot">
-            <img src="assets/shot-power-v11.webp" width="1400" height="1011" alt="The Site and Power tab in Hashrate Hero, October 2024, showing site capacity, efficient cooling and the grid, solar and wind power contracts, with a hydro facility on the stage in Eco mode.">
-            <figcaption><strong>Site &amp; Power</strong> Facilities, cooling and energy contracts share one tab. Here, in October 2024, a hydro campus runs in Eco mode.</figcaption>
-          </figure>
-          <figure class="hh-shot">
-            <img src="assets/shot-deal-v11.webp" width="1400" height="1011" alt="The 2013 ASIC pre-order event in Hashrate Hero: 45 BTC for two Avalon Gen 1 miners, with a 40% chance of a delay.">
-            <figcaption><strong>Historical deals</strong> In 2013 a pre-order offers two Avalon Gen 1 miners for 45 BTC, at the risk of a delay.</figcaption>
-          </figure>
-        </div>
+        </article>
+        <article id="era-2010">
+          <img src="assets/eras/2010.webp" alt="A row of desktop towers fills the home office." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2010-02-25">25 Feb 2010</time> · Home office</p>
+            <h3>Desktop mining</h3>
+            <p>Put your first desktops to work. When Treasury opens in July, you can sell some BTC for dollars. Later that year, you can join a pool for steadier payouts at a 2% fee.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>16 MH/s</dd></div>
+              <div><dt>Power</dt><dd>280 W</dd></div>
+              <div><dt>Wallet</dt><dd>1,686 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2011">
+          <img src="assets/eras/2011.webp" alt="Graphics cards and spare computers in the garage workshop." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2011-03-27">27 Mar 2011</time> · Garage workshop</p>
+            <h3>GPU revolution</h3>
+            <p>A garage gives you room for bigger rigs. Electricity and repairs now come out of your wallet. Try Eco firmware to cut power use, or Turbo to squeeze more work out of the cards.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>1.15 GH/s</dd></div>
+              <div><dt>Power</dt><dd>665 W</dd></div>
+              <div><dt>Wallet</dt><dd>2,073 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2013">
+          <img src="assets/eras/2013.webp" alt="Avalon miners and GPU rigs running through the night." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2013-09-05">5 Sept 2013</time> · Garage workshop</p>
+            <h3>ASIC revolution</h3>
+            <p>Would you spend 45 BTC to pre-order two Avalon Gen 1 miners? A factory delay could leave you waiting while the network gets harder to mine.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>660.5 GH/s</dd></div>
+              <div><dt>Power</dt><dd>7.24 kW</dd></div>
+              <div><dt>Wallet</dt><dd>7,364 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2015">
+          <img src="assets/eras/2015.webp" alt="Rows of air-cooled ASIC racks in the mining hall." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2015-10-16">16 Oct 2015</time> · Mining hall</p>
+            <h3>Professional mining</h3>
+            <p>Fill a dedicated mining room with Antminers and tackle the heat. Take time out to train Mina, your new apprentice, and she can offer you a cheaper cooling prototype in 2018.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>21.9 TH/s</dd></div>
+              <div><dt>Power</dt><dd>20.52 kW</dd></div>
+              <div><dt>Wallet</dt><dd>11,633 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2020">
+          <img src="assets/eras/2020.webp" alt="A truck delivering equipment beside the dedicated transformer." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2020-06-30">30 Jun 2020</time> · Transformer yard</p>
+            <h3>Industrial scale</h3>
+            <p>A dedicated transformer gives you room for entire racks of ASICs. When network difficulty drops in 2021, you’ll get a chance to buy a shipping container full of miners for 300 BTC.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>5.37 PH/s</dd></div>
+              <div><dt>Power</dt><dd>294.49 kW</dd></div>
+              <div><dt>Wallet</dt><dd>24,373 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2022">
+          <img src="assets/eras/2022.webp" alt="A hydro plant releases water beside the mining buildings." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2022-05-29">29 May 2022</time> · Hydro station</p>
+            <h3>Energy optimisation</h3>
+            <p>Solar, wind, flared gas or hydro? A cheaper contract can mean more downtime. Compare the power bill with the coins you could mine by keeping the racks running.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>649.8 PH/s</dd></div>
+              <div><dt>Power</dt><dd>16.51 MW</dd></div>
+              <div><dt>Wallet</dt><dd>27,818 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article id="era-2025">
+          <img src="assets/eras/2025.webp" alt="A multi-building mining campus beside a hydro station." width="1050" height="680" loading="lazy">
+          <div class="era-copy">
+            <p class="location"><time datetime="2025-04-05">5 Apr 2025</time> · Mining campus</p>
+            <h3>Global scale</h3>
+            <p>One campus can deliver an exahash per second. Before buying another, check whether it can earn back its cost by September 2026. Only the BTC you hold at the finish counts.</p>
+            <dl class="readings">
+              <div><dt>Hashrate</dt><dd>4.31 EH/s</dd></div>
+              <div><dt>Power</dt><dd>106.18 MW</dd></div>
+              <div><dt>Wallet</dt><dd>40,350 BTC</dd></div>
+            </dl>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="how-to-play" aria-labelledby="play-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-kicker">02 / HOW TO PLAY</p>
-          <div>
-            <h2 class="section-title" id="play-title">Finish with the coins still in your wallet.</h2>
-            <p class="section-intro">This is a business management game, not a clicker. The miners run on their own. Your job is to invest, keep the operation profitable, and still be holding the target when the clock stops. Each miner’s card estimates how long it will take to recover the purchase price after electricity bills, difficulty changes and halvings.</p>
-          </div>
+    <section class="cut" id="halvings" aria-labelledby="cut-title">
+      <div class="shell block pair">
+        <div class="cut-copy">
+          <p class="eyeline">Halving survival</p>
+          <h2 id="cut-title">Half the reward.<br>Same power bill.</h2>
+          <p>In 2012, 2016, 2020 and 2024, the block subsidy halves. Each time, you get 30 game seconds to plan for the cut.</p>
+          <p>Take a temporary power deal or keep the option to buy discounted equipment from a rival. Choose to park loss-making rigs and the game will switch them off at the cut.</p>
+          <p>To earn a badge, mine BTC in the next 30 game seconds and finish with all bills paid and positive net income at your normal tariff. Miss a badge and the campaign continues.</p>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-index">RULE_01</div>
-            <h3>The goal</h3>
-            <p>A run starts on 3 January 2009 and ends on 5 September 2026. To win, you must hold at least 50,000 BTC in your wallet at that deadline, after equipment and electricity costs. Reaching the target early does not lock in a win: you have to still hold it at the finish. An unpaid power bill also reduces the scored balance. Selling equipment adds to the wallet; the lifetime mined total is only a statistic.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">RULE_02</div>
-            <h3>Time and the first block</h3>
-            <p>History runs on fast-forward: one year takes 110 seconds, so a continuous run lasts about 32 minutes and 24 seconds at the normal 1× speed. The calendar waits until you find your first block, so a live run can be a little longer. If you leave and come back, mining, power costs and the calendar all continue, for up to eight hours away. Pause freezes mining, costs and history together.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">RULE_03</div>
-            <h3>Build the operation</h3>
-            <p>Spend your BTC on hardware, then on facilities when you need more electrical capacity, and later on cheaper or more specialised energy. The panel on the right has three tabs: Miners, Site &amp; Power, and Fleet. Electricity is billed from 2011, using kilowatts, the tariff and that day’s historical Bitcoin price. Stop miners if you want hashing and power costs to halt while history continues.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">RULE_04</div>
-            <h3>Progress is saved here</h3>
-            <p>The game runs in the browser, on your device. Progress is saved locally about every ten seconds. You can export a backup and import it on another device. There is no account, no payment, and no real Bitcoin. The game does not mine cryptocurrency in the background.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">RULE_05</div>
-            <h3>Firmware tuning</h3>
-            <p>From 2011 you can switch your whole fleet between three firmware modes. Eco cuts hashrate by 20% and power by 35%, which protects margins in bear markets and just after a halving. Stock runs the hardware at factory settings. Turbo adds 25% hashrate for 45% more power, which pays when prices or fees are high. You can change mode at any time.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">RULE_06</div>
-            <h3>Speed and pause</h3>
-            <p>Choose 1×, 2× or 4× game speed with the buttons at the top right, or press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for 1×, 2× and 4×. Press <kbd>P</kbd> to pause. Slow down for halvings and market swings, and speed up through quiet years. Space, or a tap on the rig, shows live profitability. It does not add hashrate or coins.</p>
-          </article>
+        <div class="forecast" hidden>
+          <div class="forecast-heading">
+            <span class="location">Try a plan</span>
+            <span>2012 halving</span>
+          </div>
+          <h3>50 <span>→</span> 25 BTC <small>per block</small></h3>
+          <p>Your 15 rigs earn an estimated 15.23 BTC per game second. What happens when the reward halves?</p>
+          <fieldset>
+            <legend class="sr-only">Choose your plan for the first 30 seconds</legend>
+            <label>
+              <input type="radio" name="terms" value="full" checked>
+              <span><strong>Full speed</strong>Keep your tariff and get 30% off one multi-GPU rig.</span>
+            </label>
+            <label>
+              <input type="radio" name="terms" value="deal">
+              <span><strong>Power deal</strong>Pay 35% less per kWh. Give up 10% of your hashrate and the equipment offer.</span>
+            </label>
+          </fieldset>
+          <label class="park"><input type="checkbox" id="park">Park loss-making rigs at the cut</label>
+          <div class="result" role="status" aria-atomic="true">
+            <div><span>Estimated net after cut</span><strong id="net"></strong></div>
+            <p id="impact"></p>
+          </div>
+          <small>Sample forecast using the fleet, price and difficulty on 28 October 2012. Your save stays untouched.</small>
         </div>
+        <noscript><img src="assets/eras/2011.webp" width="1050" height="680" loading="lazy" alt="GPU rigs in the garage before the first halving."></noscript>
       </div>
     </section>
 
-    <section class="section" id="eras" aria-labelledby="eras-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-kicker">03 / THE TIMELINE</p>
-          <div>
-            <h2 class="section-title" id="eras-title">Eight mining eras.</h2>
-            <p class="section-intro">Hardware unlocks as the years pass, from a spare laptop to an exahash-scale campus. Hashrates and costs are representative figures used for game balance, not hardware benchmarks.</p>
-          </div>
-        </div>
-        <div class="hh-chart">
-            <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chart-title chart-desc">
-              <title id="chart-title">Stylised hashrate chart from 2009 to 2026</title>
-              <desc id="chart-desc">A rising hashrate curve with a dip in 2021, from a 2009 laptop to a 2026 campus.</desc>
-              <rect x="0.5" y="0.5" width="519" height="359" fill="#101315" stroke="#2a3034"/>
-              <g stroke="#2a3034" stroke-width="1">
-                <line x1="48" y1="36" x2="48" y2="292"/>
-                <line x1="48" y1="292" x2="500" y2="292"/>
-                <line x1="48" y1="228" x2="500" y2="228" stroke-dasharray="2 6"/>
-                <line x1="48" y1="164" x2="500" y2="164" stroke-dasharray="2 6"/>
-                <line x1="48" y1="100" x2="500" y2="100" stroke-dasharray="2 6"/>
-                <line x1="160" y1="36" x2="160" y2="292" stroke-dasharray="2 6"/>
-                <line x1="272" y1="36" x2="272" y2="292" stroke-dasharray="2 6"/>
-                <line x1="384" y1="36" x2="384" y2="292" stroke-dasharray="2 6"/>
-              </g>
-              <text x="16" y="28" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" letter-spacing="1.4">HASHRATE / LOG SCALE</text>
-              <text x="48" y="312" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">2009</text>
-              <text x="148" y="312" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">2013</text>
-              <text x="252" y="312" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">2017</text>
-              <text x="348" y="312" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">2021</text>
-              <text x="460" y="312" fill="#9aa1a6" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">2026</text>
-              <path d="M48 276 C90 270, 120 250, 148 236 S200 210, 230 168 S280 110, 330 96 S370 108, 392 128 S430 70, 500 48" fill="none" stroke="#f7931a" stroke-width="2.4"/>
-              <path d="M48 276 C90 270, 120 250, 148 236 S200 210, 230 168 S280 110, 330 96 S370 108, 392 128 S430 70, 500 48 L500 292 L48 292 Z" fill="#f7931a" opacity="0.08"/>
-              <circle cx="48" cy="276" r="3.5" fill="#f7931a"/>
-              <circle cx="148" cy="236" r="3.5" fill="#f7931a"/>
-              <circle cx="230" cy="168" r="3.5" fill="#f7931a"/>
-              <circle cx="392" cy="128" r="3.5" fill="#8bcf8b"/>
-              <circle cx="500" cy="48" r="3.5" fill="#f7931a"/>
-              <text x="400" y="148" fill="#8bcf8b" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace">2021 DIP</text>
-              <g transform="translate(400,200)" fill="none" stroke="#f7931a" stroke-width="1.2">
-                <rect x="0" y="0" width="86" height="58"/>
-                <rect x="8" y="8" width="70" height="10" fill="#15191c"/>
-                <rect x="8" y="24" width="70" height="10" fill="#15191c"/>
-                <rect x="8" y="40" width="70" height="10" fill="#15191c"/>
-                <circle cx="16" cy="13" r="2" fill="#8bcf8b" stroke="none"/>
-                <circle cx="16" cy="29" r="2" fill="#8bcf8b" stroke="none"/>
-                <circle cx="16" cy="45" r="2" fill="#f7931a" stroke="none"/>
-              </g>
-              <text x="400" y="270" fill="#9aa1a6" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace">ASIC_RACK  ON</text>
-            </svg>
-            <p class="hh-art-caption">A stylised hashrate curve, including the mid-2021 difficulty dip.</p>
-        </div>
-
-        <div class="hh-era-list">
-          <div class="hh-era"><time datetime="2009">2009</time><span class="hh-era-name">Genesis era</span><p>A spare laptop, then a faster CPU. Ordinary computers can still mine, and the subsidy is 50 BTC per block.</p></div>
-          <div class="hh-era"><time datetime="2010">2010</time><span class="hh-era-name">Desktop mining</span><p>Dual- and quad-core desktops. Late in the year, pool mining becomes available.</p></div>
-          <div class="hh-era"><time datetime="2011">2011</time><span class="hh-era-name">GPU revolution</span><p>Graphics cards and multi-GPU rigs. Electricity billing begins, firmware tuning unlocks, and a garage workshop adds capacity.</p></div>
-          <div class="hh-era"><time datetime="2013">2013</time><span class="hh-era-name">ASIC revolution</span><p>Purpose-built silicon arrives, including the Avalon Gen 1 and early Antminers. A pre-order offer appears, with a risk of delivery delay.</p></div>
-          <div class="hh-era"><time datetime="2015">2015</time><span class="hh-era-name">Professional mining</span><p>The spare room becomes a business. Antminer S7 and S9 class machines, a dedicated mining room, and more efficient cooling.</p></div>
-          <div class="hh-era"><time datetime="2020">2020</time><span class="hh-era-name">Industrial scale</span><p>Modern ASICs, racks, and shipping-container mines. A dedicated transformer makes container-scale power possible, and the 2021 migration offers a container at a discount.</p></div>
-          <div class="hh-era"><time datetime="2022">2022</time><span class="hh-era-name">Energy optimisation</span><p>Hydro facilities, and a choice of solar, wind, flared-gas or hydro power, each with its own tariff and uptime.</p></div>
-          <div class="hh-era"><time datetime="2025">2025</time><span class="hh-era-name">Global scale</span><p>A mega mining campus and a multi-site operation. Grid balancing can cut the tariff, at the cost of a little uptime.</p></div>
-        </div>
+    <section id="how-to-play" class="shell block pair guide" aria-labelledby="guide-title">
+      <div>
+        <p class="eyeline">Player guide</p>
+        <h2 id="guide-title">How to play</h2>
+        <p>Your rigs mine automatically. Use Treasury to cover costs, weigh up mining contracts and decide which machines still earn their keep.</p>
+        <p>Allow about <strong>32 minutes at 1×</strong> or <strong>8 minutes at 4×</strong>, plus time for your first block and any pauses.</p>
+        <a class="button primary" href="play/"><svg aria-hidden="true"><use href="#play-icon"/></svg>Play Hashrate Hero</a>
       </div>
-    </section>
-
-    <section class="section" id="rules" aria-labelledby="rules-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-kicker">04 / THE RULES</p>
-          <div>
-            <h2 class="section-title" id="rules-title">What the network, the market and the fleet do.</h2>
-            <p class="section-intro">Most of the pressure comes from history: halvings, difficulty, power prices and a few moments when fees or second-hand hardware move in your favour.</p>
-          </div>
-        </div>
-        <div class="hh-rules">
-          <article class="card">
-            <div class="card-index">SYS_01</div>
-            <h3>Halvings and block rewards</h3>
-            <p>Each block pays the Bitcoin subsidy: 50 BTC at the start, then half at each halving. The four dates in a run are 28 November 2012, 9 July 2016, 11 May 2020 and 20 April 2024.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_02</div>
-            <h3>Solo or pool mining</h3>
-            <p>From late 2010 you can switch between solo mining (no fee, random whole-block payouts) and pool mining (a 2% fee, with a smooth, continuous payout). A pool can keep electricity bills from draining the wallet during an unlucky solo streak.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_03</div>
-            <h3>Fee spikes</h3>
-            <p>During three congested periods, transaction fees temporarily raise block revenue: the 2017 bull run (+30%), the 2023 Ordinals surge (+25%), and the 2024 halving and Runes market (+45%).</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_04</div>
-            <h3>Difficulty</h3>
-            <p>Network difficulty first adjusts six seconds after the campaign clock starts, then at 30 seconds and every 30 seconds thereafter. It includes the mid-2021 Great Hashrate Migration, when difficulty falls by about 44% after China’s mining ban.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_05</div>
-            <h3>Fleet management</h3>
-            <p>Each machine can be switched on or off, or sold, from the Fleet tab. The original laptop cannot be sold, but it can be switched off. Unprofitable models can be shut down or sold in bulk. Sales return 60% of the current unit price, capped using a weighted average of the prices you paid for that model.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_06</div>
-            <h3>Historical deals</h3>
-            <p>Two offers appear during a run, both at fixed BTC prices. In 2013, a pre-order gives you two Avalon Gen 1 miners for 45 BTC, less than half the shop price, with a 40% chance of a delay of about four months before they arrive. In 2021, during the hashrate migration, one shipping container mine (20 PH/s) is on offer for 300 BTC while difficulty is falling. Deal units cannot be resold for more than 60% of the deal price.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_07</div>
-            <h3>Electricity</h3>
-            <p>From 2011, running hardware and cooling are billed in BTC at that date’s Bitcoin price. The default grid tariff is $0.16/kWh. Later energy partners trade a lower rate for slightly less uptime. Efficient cooling, from 2015, cuts facility overhead from 15% to 5%.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_08</div>
-            <h3>Price history</h3>
-            <p>Wallet value and power bills use Coin Metrics daily US dollar closing reference prices, from 18 July 2010 to 4 September 2026. Before that date the wallet is unpriced, and no prices are invented or interpolated.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_09</div>
-            <h3>Prices in Bitcoin</h3>
-            <p>Everything is priced in BTC, with decimals below one coin, such as 0.1 BTC. Once an item unlocks, it keeps a fixed US dollar price, so its BTC cost falls when the Bitcoin price rises and rises when it falls. Before 18 July 2010 there is no price history, so items cost their listed BTC amount. Hover over a price to see more detail.</p>
-          </article>
-          <article class="card">
-            <div class="card-index">SYS_10</div>
-            <h3>The rig stage and Records</h3>
-            <p>The isometric stage shows your operation as it grows. It changes mood with the firmware mode, shows a one-year Bitcoin price chart with the 30-day change, and has a history wire of 23 real milestones from the genesis block to 2025. The Records window, opened from the top bar, holds your achievements, statistics, activity log and the eight mining eras.</p>
-          </article>
-        </div>
-        <p class="hh-note">There are 14 achievements to collect along the way. Price data is <a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener noreferrer">published by Coin Metrics</a> under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>. Hashrate Hero is a game by HodlSolo.</p>
-      </div>
-    </section>
-
-    <section class="contact-cta hh-cta">
-      <div class="shell">
-        <div class="contact-box">
-          <div>
-            <p class="eyebrow">PLAY IN THE BROWSER</p>
-            <h2>Ready to start mining?</h2>
-            <p>No download, no account, no real bitcoin. A run from 3 January 2009 to 5 September 2026 takes about half an hour at normal speed, or about eight minutes at 4×.</p>
-          </div>
-          <a class="button primary" href="play/">PLAY HASHRATE HERO →</a>
-        </div>
+      <div id="rules">
+        <details open>
+          <summary>How do I win?</summary>
+          <p>You start on 3 January 2009. When the clock stops on <strong>5 September 2026</strong>, you need at least <strong>50,000 BTC</strong> in your wallet after the game deducts unpaid bills. Only the closing balance counts, so you can still lose after reaching the target early. Cash and unsold equipment add nothing to your score.</p>
+        </details>
+        <details>
+          <summary>What should I do after my first block?</summary>
+          <p>Open <strong>Miners</strong> to compare prices and estimated payback times. Use <strong>Site &amp; Power</strong> to expand when you run out of capacity. In <strong>Fleet</strong>, switch off or sell machines that cost more to run than they earn. Tap the rig to check profitability or the lightning bolt to see power use.</p>
+          <p>From late 2010, stay solo for occasional whole blocks or pay a 2% pool fee for steadier income. From 2011, switch between Eco, Stock and Turbo to balance power consumption and hashrate.</p>
+        </details>
+        <details>
+          <summary>How do the 43 decisions work?</summary>
+          <p>Offers have deadlines. Open one to stop the clock while you read. Host a pizza night in 2010 and the people you meet can help tune your GPUs in 2011. Take a mining contract and you’ll need to mine enough new BTC before time runs out to earn the payout.</p>
+          <p>Check <strong>Journal</strong> for consequences and active contracts. In Settings, choose whether to pause for big decisions, every offer or never. Records tracks 21 achievements, including four halving badges. Tap the stage name to open your ten-picture album.</p>
+        </details>
+        <details>
+          <summary>How does Treasury work?</summary>
+          <p>From 18 July 2010, sell BTC for dollars, set a policy for new mining income and choose how to store your coins. Storage options vary in risk and emergency sale fees. Once you sell, you can’t use that cash to buy BTC back.</p>
+          <p>Power and repair bills begin in 2011. Bigger sites add rent and wages. Cash pays bills and shop purchases first. If cash runs short, the game sells BTC to cover bills. Check <strong>Treasury → Ledger</strong> for costs, sales and outstanding debt.</p>
+        </details>
+        <details>
+          <summary>Can I speed up, pause or leave the game?</summary>
+          <p>Choose 1×, 2× or 4×, or use keys <kbd>1</kbd>, <kbd>2</kbd> and <kbd>3</kbd>. <strong>Stop miners</strong> stops mining and running costs while time moves on. <strong>Pause</strong> (<kbd>P</kbd>) freezes the entire run, including time away. Press <kbd>Space</kbd> to inspect profitability.</p>
+          <p>If you leave without pausing, mining, bills, offers and the calendar can advance for up to eight hours, until the next automatic pause or the finish.</p>
+        </details>
+        <details>
+          <summary>Where is my game saved?</summary>
+          <p>The game saves in this browser about every ten seconds. Use <strong>Settings → Export save</strong> to keep a backup before clearing browser data. Choose <strong>Import save</strong> to continue on another device.</p>
+        </details>
+        <details>
+          <summary>Is any real Bitcoin involved?</summary>
+          <p>It’s a free simulation. No real mining takes place and you don’t need a wallet. The four halvings and daily Bitcoin prices follow history. Hardware costs, network difficulty, contracts and characters are game mechanics.</p>
+          <p>The game uses <a href="https://github.com/coinmetrics/data">Coin Metrics</a> daily USD closing prices from 18 July 2010 to 4 September 2026, filtered and combined under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Earlier dates have no dollar price.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div>© <span data-year>2026</span> HODLSOLO // END OF LINE</div>
-      <div class="footer-links">
-        <a href="../index.html">HOME</a>
-        <a href="https://x.com/HodlSolo" target="_blank" rel="me noopener">X</a>
-        <a href="https://njump.me/npub1f69t2s7uzljr626ctm0k3mufx5vlv4a2jqwac0w0gxwghp4w5zpq0jva3d" target="_blank" rel="me noopener">NOSTR</a>
-      </div>
+  <footer>
+    <div class="shell footer">
+      <span>© <span data-year>2026</span> <a href="../">HodlSolo</a></span>
+      <nav aria-label="More from HodlSolo">
+        <a href="../#bitcoin">Bitcoin</a>
+        <a href="../#creative">Creative</a>
+        <a href="../#about">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="https://x.com/HodlSolo" rel="me">X</a>
+        <a href="https://njump.me/npub1f69t2s7uzljr626ctm0k3mufx5vlv4a2jqwac0w0gxwghp4w5zpq0jva3d" rel="me">Nostr</a>
+      </nav>
     </div>
   </footer>
-  <script src="../script.js"></script>
 </body>
 </html>
